@@ -1,0 +1,3583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <meta name="description" content="Công cụ tính độ nhạy Free Fire chuẩn 0–200 theo dòng máy và dịch vụ nạp Kim Cương qua UID tích hợp VietQR tặng thêm 5–50 KC." />
+  <title>FF Hub Pro — Tính Độ Nhạy 0–200 &amp; Nạp Kim Cương VietQR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --bg-surface: #F8FAFC;
+      --bg-input: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --border-accent: #FDBA74;
+      --border-emerald: #6EE7B7;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #EA580C;
+      --accent-light: #F97316;
+      --accent-deep: #C2410C;
+      --accent-soft: #FFF7ED;
+      --emerald: #059669;
+      --emerald-light: #10B981;
+      --emerald-deep: #047857;
+      --emerald-soft: #ECFDF5;
+      --danger: #DC2626;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(ellipse 70% 35% at 50% -8%, rgba(249, 115, 22, 0.08), transparent 70%),
+        radial-gradient(ellipse 55% 28% at 92% 6%, rgba(16, 185, 129, 0.06), transparent 65%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+    }
+
+    /* ==================== AD SLOTS ==================== */
+    .ad-slot {
+      margin: 14px 0;
+      width: 100%;
+      min-height: 64px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ad-slot.ad-placeholder {
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      padding: 12px 16px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-align: center;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ad-slot.ad-placeholder strong {
+      color: var(--text-secondary);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .ad-slot.ad-hidden,
+    .ad-slot.ad-mid-hidden {
+      display: none;
+    }
+
+    /* Fixed Vertical Side Ads (160x600) */
+    .side-ad {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 160px;
+      height: 600px;
+      z-index: 20;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .side-ad-left {
+      left: max(12px, calc(50% - 604px));
+    }
+
+    .side-ad-right {
+      right: max(12px, calc(50% - 604px));
+    }
+
+    .side-ad.is-placeholder {
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      box-shadow: var(--shadow-card);
+    }
+
+    .side-ad-placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 12px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+
+    .side-ad-placeholder-inner strong {
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .side-ad.ad-hidden {
+      display: none;
+    }
+
+    @media (max-width: 1240px) {
+      .side-ad {
+        display: none !important;
+      }
+    }
+
+    /* ==================== HEADER & MAIN TABS ==================== */
+    .site-header {
+      text-align: center;
+      padding: 12px 0 18px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-deep);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .site-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 4.4vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--text-primary);
+    }
+
+    .site-header h1 .highlight {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .site-header p {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .main-tab-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .main-tab-bar.hidden {
+      display: none;
+    }
+
+    .main-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 12px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .main-tab-btn:hover {
+      background: #F8FAFC;
+      color: var(--text-primary);
+    }
+
+    .main-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent-deep);
+    }
+
+    .main-tab-btn.active.tab-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--border-emerald);
+      color: var(--emerald-deep);
+    }
+
+    .tab-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-deep);
+      white-space: nowrap;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==================== SHARED CARDS & BUTTONS ==================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title-row h2 {
+      margin: 0 0 3px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .card-title-row p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-label .hint {
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.26);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.24);
+    }
+
+    .btn-emerald:hover {
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.34);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .input-error {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--danger);
+      display: none;
+    }
+
+    .input-error.visible {
+      display: block;
+    }
+
+    /* ==================== MODULE 1: SENSITIVITY ==================== */
+    .platform-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .platform-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .platform-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .platform-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent-deep);
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 42px 13px 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .text-input.no-left-icon {
+      padding-left: 14px;
+    }
+
+    .text-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .clear-btn:hover {
+      background: #CBD5E1;
+      color: var(--text-primary);
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      max-height: 280px;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      z-index: 40;
+      display: none;
+      padding: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #CBD5E1 #F1F5F9;
+    }
+
+    .autocomplete-list.open {
+      display: block;
+    }
+
+    .ac-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background 0.12s ease;
+    }
+
+    .ac-item:hover,
+    .ac-item.highlighted {
+      background: var(--accent-soft);
+    }
+
+    .ac-item:hover .ac-name,
+    .ac-item.highlighted .ac-name {
+      color: var(--accent-deep);
+    }
+
+    .ac-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ac-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .ac-empty {
+      padding: 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .ac-empty strong {
+      color: var(--accent-deep);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+    }
+
+    .playstyle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .style-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .style-card:hover {
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+    }
+
+    .style-card.active {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+    }
+
+    .style-card strong {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .style-card span {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .style-card.active strong {
+      color: var(--accent-deep);
+    }
+
+    .style-card.active span {
+      color: #9A3412;
+    }
+
+    .calc-submit-btn {
+      margin-top: 20px;
+    }
+
+    /* Analyzing Loader */
+    .analyzing-card {
+      display: none;
+      text-align: center;
+      padding: 32px 20px;
+      margin-top: 16px;
+    }
+
+    .analyzing-card.visible {
+      display: block;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 12px;
+      border: 3px solid #FFEDD5;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .analyzing-card h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .analyzing-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Result Section */
+    .result-section {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .result-section.visible {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .result-device-title {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .result-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill.accent {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent-deep);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.locked {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-deep);
+    }
+
+    .status-pill.unlocked {
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-deep);
+    }
+
+    .result-body-wrap {
+      position: relative;
+    }
+
+    .result-body.is-locked {
+      filter: blur(8px);
+      -webkit-filter: blur(8px);
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: var(--radius-md);
+    }
+
+    .lock-overlay.visible {
+      display: flex;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 410px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .lock-icon-circle {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .lock-icon-circle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .lock-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .lock-box p {
+      margin: 0 0 15px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .lock-footnote {
+      margin: 10px 0 0 !important;
+      font-size: 0.74rem !important;
+      color: var(--text-muted) !important;
+    }
+
+    .sensi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .sensi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .sensi-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sensi-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sensi-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .sensi-value {
+      font-size: 1.52rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .sensi-max {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F97316 0%, #EA580C 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .extra-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .extra-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .extra-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .extra-note {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .tips-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid #FED7AA;
+    }
+
+    .tips-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    .tips-list li + li {
+      margin-top: 5px;
+    }
+
+    .result-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .copy-btn {
+      flex: 1;
+      min-width: 220px;
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent-deep);
+      padding: 12px 18px;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover {
+      background: #FFEDD5;
+      border-color: #FB923C;
+    }
+
+    /* ==================== MODULE 2: TOP-UP SHOP ==================== */
+    .uid-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .uid-input-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .uid-check-btn {
+      width: auto;
+      padding: 0 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .uid-security-note {
+      margin: 8px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .uid-security-note strong {
+      color: var(--emerald-deep);
+    }
+
+    /* Bonus Reveal Card */
+    .bonus-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-emerald);
+    }
+
+    .bonus-banner.visible {
+      display: block;
+    }
+
+    .bonus-banner.jackpot {
+      background: linear-gradient(135deg, #FFF7ED 0%, #ECFDF5 100%);
+      border-color: var(--border-accent);
+    }
+
+    .bonus-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .bonus-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #D1FAE5;
+      color: var(--emerald-deep);
+    }
+
+    .bonus-banner.jackpot .bonus-tag {
+      background: #FFEDD5;
+      color: var(--accent-deep);
+    }
+
+    .bonus-uid-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .bonus-banner h3 {
+      margin: 4px 0 2px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .bonus-banner p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* 9 Packages Grid */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .pkg-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 15px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pkg-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .pkg-card.selected {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.14);
+    }
+
+    .pkg-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-deep);
+    }
+
+    .pkg-badge.vip {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
+    }
+
+    .pkg-kc {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      padding-right: 52px;
+    }
+
+    .pkg-bonus-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-deep);
+    }
+
+    .pkg-bonus-pill.jackpot {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent-deep);
+    }
+
+    .pkg-bonus-pill.pending {
+      background: #F1F5F9;
+      border-color: var(--border);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .pkg-total-line {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .pkg-total-line strong {
+      color: var(--emerald-deep);
+    }
+
+    .pkg-price {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Checkout Summary Strip */
+    .checkout-bar {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .checkout-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .checkout-summary .sum-title {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .checkout-summary .sum-main {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .checkout-summary .sum-main .kc-plus {
+      color: var(--emerald-deep);
+    }
+
+    .checkout-summary .sum-price {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .create-order-btn {
+      width: auto;
+      min-width: 210px;
+      padding: 13px 22px;
+    }
+
+    /* Local Order History */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    .history-info strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .history-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .kc-inline-total {
+      display: inline-block;
+      white-space: nowrap;
+      color: var(--emerald-deep);
+      font-weight: 700;
+    }
+
+    .history-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-deep);
+      white-space: nowrap;
+    }
+
+    .order-status-badge.sent {
+      background: var(--emerald-soft);
+      border-color: var(--border-emerald);
+      color: var(--emerald-deep);
+    }
+
+    .topup-disclaimer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== MODALS (AD-GATE & VIETQR) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      max-height: 94vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      scrollbar-width: thin;
+      scrollbar-color: #CBD5E1 #F1F5F9;
+    }
+
+    .modal-dialog::-webkit-scrollbar,
+    .autocomplete-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .modal-dialog::-webkit-scrollbar-track,
+    .autocomplete-list::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 999px;
+    }
+
+    .modal-dialog::-webkit-scrollbar-thumb,
+    .autocomplete-list::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+
+    .modal-dialog::-webkit-scrollbar-thumb:hover,
+    .autocomplete-list::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #E2E8F0;
+      color: var(--text-primary);
+    }
+
+    .modal-ad-container {
+      min-height: 175px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px dashed #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      overflow: hidden;
+      color: var(--text-primary);
+    }
+
+    .modal-ad-container p {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .countdown-wrap {
+      margin-bottom: 14px;
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+
+    .countdown-status {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .countdown-status.paused {
+      color: #D97706;
+      font-weight: 600;
+    }
+
+    .countdown-sec {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.96rem;
+    }
+
+    /* Compact VietQR Payment Modal */
+    .qr-modal-dialog {
+      max-width: 460px;
+      padding: 15px 17px;
+    }
+
+    .qr-modal-dialog .modal-header {
+      margin-bottom: 9px;
+    }
+
+    .order-receipt {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.81rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 3.5px 0;
+    }
+
+    .receipt-row + .receipt-row {
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .receipt-row span {
+      color: var(--text-secondary);
+    }
+
+    .receipt-row strong {
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .receipt-row strong.emerald {
+      color: var(--emerald-deep);
+    }
+
+    .receipt-row strong.amber {
+      color: var(--accent);
+      font-size: 0.94rem;
+    }
+
+    .qr-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .qr-box img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 215px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    .qr-fallback {
+      display: none;
+      padding: 14px 10px;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .bank-memo-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .bank-memo-box strong {
+      color: #9A3412;
+      font-size: 0.84rem;
+    }
+
+    .bank-copy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .bank-copy-btn {
+      padding: 8px 6px;
+      font-size: 0.76rem;
+      text-align: center;
+    }
+
+    .qr-modal-dialog #confirmZaloBtn {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* ==================== FOOTER & TOAST ==================== */
+    .site-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .site-footer p {
+      margin: 4px 0;
+    }
+
+    .site-footer strong {
+      color: var(--text-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 250;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== MOBILE RESPONSIVE ==================== */
+    @media (max-width: 640px) {
+      .card {
+        padding: 16px;
+      }
+
+      .main-tab-btn {
+        font-size: 0.82rem;
+        padding: 11px 6px;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .platform-btn {
+        font-size: 0.78rem;
+        padding: 10px 6px;
+      }
+
+      .playstyle-grid,
+      .sensi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .uid-row {
+        flex-direction: column;
+      }
+
+      .uid-check-btn {
+        width: 100%;
+        padding: 13px 16px;
+      }
+
+      .pkg-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .pkg-card {
+        padding: 12px 11px;
+      }
+
+      .pkg-kc {
+        font-size: 1.02rem;
+        padding-right: 0;
+      }
+
+      .pkg-badge {
+        position: static;
+        width: fit-content;
+        margin-bottom: 2px;
+      }
+
+      .checkout-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .create-order-btn {
+        width: 100%;
+      }
+
+      .qr-box img {
+        max-height: 205px;
+      }
+
+      .result-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .copy-btn {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================================================================== -->
+  <!-- CỘT QUẢNG CÁO DỌC CỐ ĐỊNH BÊN TRÁI (160x600 — TỰ ẨN DƯỚI 1240px)      -->
+  <!-- ===================================================================== -->
+  <aside id="adSlotLeft" class="side-ad side-ad-left" aria-label="Quảng cáo cột trái">
+    <!-- DÁN MÃ QUẢNG CÁO BÊN TRÁI (160x600) TẠI ĐÂY -->
+    <div class="side-ad-placeholder-inner">
+      <strong>QC TRÁI (160x600)</strong>
+      <span>Dán trực tiếp mã &lt;script&gt; hoặc &lt;iframe&gt; Adsterra / Monetag vào đây</span>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CỘT QUẢNG CÁO DỌC CỐ ĐỊNH BÊN PHẢI (160x600 — TỰ ẨN DƯỚI 1240px)      -->
+  <!-- ===================================================================== -->
+  <aside id="adSlotRight" class="side-ad side-ad-right" aria-label="Quảng cáo cột phải">
+    <!-- DÁN MÃ QUẢNG CÁO BÊN PHẢI (160x600) TẠI ĐÂY -->
+    <div class="side-ad-placeholder-inner">
+      <strong>QC PHẢI (160x600)</strong>
+      <span>Dán trực tiếp mã &lt;script&gt; hoặc &lt;iframe&gt; Adsterra / Monetag vào đây</span>
+    </div>
+  </aside>
+
+  <div class="container">
+    <!-- =================================================================== -->
+    <!-- AD SLOT 1: TOP BANNER (Chèn mã Banner 728x90 / 320x50 tại đây)      -->
+    <!-- =================================================================== -->
+    <div id="adSlotTop" class="ad-slot ad-placeholder" data-ad-slot="top">
+      <strong>Vị trí quảng cáo #1 — Top Banner</strong>
+      <span>Chèn mã Banner ngang (320x50 Mobile / 728x90 Desktop) tại thẻ #adSlotTop</span>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand-badge">
+        <span>FREE FIRE TOOLKIT • THANG 0–200 &amp; VIETQR</span>
+      </div>
+      <h1>Độ Nhạy <span class="highlight">Free Fire</span> &amp; Nạp Kim Cương</h1>
+      <p>Tra cứu bảng độ nhạy chuẩn theo từng dòng máy (iPhone 6 đến 18 Pro Max, Android, Giả lập PC) và nạp Kim Cương qua UID nhận ưu đãi cộng thêm 5–50 KC.</p>
+    </header>
+
+    <!-- Main 2-Tab Navigation -->
+    <nav id="mainTabBar" class="main-tab-bar" role="tablist" aria-label="Chuyển đổi công cụ">
+      <button type="button" id="tabBtnSensi" class="main-tab-btn active" data-main-tab="sensi" role="tab" aria-selected="true">
+        <span>🎯 Tính Độ Nhạy</span>
+      </button>
+      <button type="button" id="tabBtnTopup" class="main-tab-btn tab-emerald" data-main-tab="topup" role="tab" aria-selected="false">
+        <span>💎 Nạp Kim Cương</span>
+        <span class="tab-badge">+5~50 KC</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 1: TÍNH ĐỘ NHẠY FREE FIRE (0–200) & AD-GATE                  -->
+    <!-- =================================================================== -->
+    <div id="panelSensi" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnSensi">
+      <section class="card" aria-label="Chọn cấu hình thiết bị">
+        <div class="form-group">
+          <div class="section-label">
+            <span>1. Nhóm thiết bị</span>
+            <span class="hint" id="platformHint">Tự động nhận diện theo tên máy</span>
+          </div>
+          <div class="platform-tabs" role="group" aria-label="Chọn nền tảng thiết bị">
+            <button type="button" class="platform-btn active" data-platform="ios">iPhone (iOS)</button>
+            <button type="button" class="platform-btn" data-platform="android">Android</button>
+            <button type="button" class="platform-btn" data-platform="pc">Laptop - PC</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="section-label" for="deviceInput">
+            <span>2. Nhập tên dòng máy hoặc giả lập</span>
+            <span class="hint">120+ máy có sẵn &amp; tự phân tích máy mới</span>
+          </label>
+          <div class="search-wrapper">
+            <div class="search-input-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                id="deviceInput"
+                class="text-input"
+                placeholder="Ví dụ: iPhone 14 Pro Max, iPhone 18 Pro Max, Samsung A54, BlueStacks 5..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-autocomplete="list"
+                aria-controls="autocompleteList"
+                aria-expanded="false"
+              />
+              <button type="button" id="clearInputBtn" class="clear-btn" aria-label="Xóa tên máy">&times;</button>
+            </div>
+            <div id="autocompleteList" class="autocomplete-list" role="listbox"></div>
+          </div>
+          <div id="inputError" class="input-error">Vui lòng nhập tên điện thoại hoặc giả lập PC/Laptop của bạn.</div>
+
+          <div class="quick-chips" aria-label="Chọn nhanh thiết bị phổ biến">
+            <button type="button" class="chip-btn" data-quick="iPhone 14 Pro Max">iPhone 14 Pro Max</button>
+            <button type="button" class="chip-btn" data-quick="iPhone 18 Pro Max">iPhone 18 Pro Max</button>
+            <button type="button" class="chip-btn" data-quick="iPhone 6 Plus">iPhone 6 Plus</button>
+            <button type="button" class="chip-btn" data-quick="Samsung Galaxy A54">Samsung A54</button>
+            <button type="button" class="chip-btn" data-quick="Redmi Note 13 Pro">Redmi Note 13 Pro</button>
+            <button type="button" class="chip-btn" data-quick="BlueStacks 5 (PC / Laptop)">BlueStacks 5</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="section-label">
+            <span>3. Lối chơi / Súng ưu tiên</span>
+            <span class="hint">Tối ưu lực kéo tâm</span>
+          </div>
+          <div class="playstyle-grid" role="group" aria-label="Chọn lối chơi">
+            <button type="button" class="style-card active" data-style="balanced">
+              <strong>Đa năng (Toàn diện)</strong>
+              <span>Tử Chiến &amp; Sinh Tồn, dễ kiểm soát</span>
+            </button>
+            <button type="button" class="style-card" data-style="oneshot">
+              <strong>One-Shot (Shotgun / Lục bạc)</strong>
+              <span>Kéo chữ J nhanh, dứt khoát 1 viên</span>
+            </button>
+            <button type="button" class="style-card" data-style="smg">
+              <strong>Kéo tâm Tiểu liên (MP40 / UMP)</strong>
+              <span>Cận chiến tốc độ cao, bám đầu mượt</span>
+            </button>
+            <button type="button" class="style-card" data-style="sniper">
+              <strong>Bắn tỉa (AWM)</strong>
+              <span>Lia tâm ống ngắm mượt, quick-switch</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="calculateBtn" class="btn-primary calc-submit-btn">
+          <span>Tính toán độ nhạy</span>
+        </button>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- AD SLOT 2: MID BANNER (Giữa khung nhập và khung kết quả)          -->
+      <!-- ================================================================= -->
+      <div id="adSlotMid" class="ad-slot ad-placeholder ad-mid-hidden" data-ad-slot="mid">
+        <strong>Vị trí quảng cáo #2 — Mid Banner</strong>
+        <span>Chèn mã Native Banner / Banner ngang giữa trang tại thẻ #adSlotMid</span>
+      </div>
+
+      <!-- Analyzing Loader -->
+      <section id="analyzingCard" class="card analyzing-card" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 id="analyzingTitle">Đang phân tích cấu hình thiết bị...</h3>
+        <p>Hiệu chỉnh tần số quét màn hình, độ trễ cảm ứng và tỷ lệ kéo tâm 0–200</p>
+      </section>
+
+      <!-- Result Card -->
+      <section id="resultSection" class="card result-section" aria-live="polite">
+        <div class="result-header">
+          <div>
+            <h2 id="resultDeviceName" class="result-device-title">—</h2>
+            <div id="resultBadges" class="result-badges"></div>
+          </div>
+          <div id="resultStatusPill" class="status-pill locked">Chưa mở khóa</div>
+        </div>
+
+        <div class="result-body-wrap">
+          <!-- Lock Overlay -->
+          <div id="lockOverlay" class="lock-overlay">
+            <div class="lock-box">
+              <div class="lock-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </div>
+              <h3>Đã tính xong bộ độ nhạy chuẩn!</h3>
+              <p id="lockOverlayDesc">Xem quảng cáo ngắn để mở khóa trọn bộ 6 chỉ số độ nhạy và thông số tối ưu cho máy của bạn.</p>
+              <button type="button" id="unlockAdBtn" class="btn-primary">
+                <span>Xem quảng cáo để mở khóa độ nhạy (Miễn phí)</span>
+              </button>
+              <p class="lock-footnote">Miễn phí 100% • Giúp duy trì máy chủ công cụ hoạt động ổn định</p>
+            </div>
+          </div>
+
+          <!-- Actual Result Body (Blurred when locked) -->
+          <div id="resultBody" class="result-body is-locked">
+            <div id="sensiGrid" class="sensi-grid"></div>
+            <div id="extrasGrid" class="extras-grid"></div>
+
+            <div class="tips-box">
+              <h4>Mẹo kéo tâm tối ưu cho thiết bị này</h4>
+              <ul id="tipsList" class="tips-list"></ul>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" id="copyAllBtn" class="btn-secondary copy-btn">
+                <span>Sao chép toàn bộ thông số</span>
+              </button>
+              <button type="button" id="recalcBtn" class="btn-secondary">
+                <span>Đổi thiết bị khác</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 2: SHOP NẠP KIM CƯƠNG FREE FIRE (UID + VIETQR + 5–50 KC)     -->
+    <!-- =================================================================== -->
+    <div id="panelTopup" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnTopup">
+      <!-- Bước 1: Nhập UID & Kiểm tra tài khoản may mắn -->
+      <section class="card" aria-label="Kiểm tra UID nhận ưu đãi Kim Cương">
+        <div class="card-title-row">
+          <div>
+            <h2>Bước 1: Nhập ID nhân vật (UID) &amp; Kiểm tra ưu đãi</h2>
+            <p>Mỗi UID đều nhận cộng thêm từ <strong>+5 đến +19 KC</strong> — riêng Top 5% tài khoản may mắn nhận ngay <strong>+20 đến +50 KC</strong>!</p>
+          </div>
+        </div>
+
+        <div class="uid-row">
+          <div class="uid-input-wrap">
+            <input
+              type="text"
+              id="uidInput"
+              class="text-input no-left-icon tabular"
+              inputmode="numeric"
+              maxlength="12"
+              placeholder="Nhập UID Free Fire (8–12 chữ số, VD: 1849203812)"
+              autocomplete="off"
+            />
+          </div>
+          <button type="button" id="checkUidBtn" class="btn-primary btn-emerald uid-check-btn">
+            <span>Kiểm tra ưu đãi tài khoản</span>
+          </button>
+        </div>
+
+        <div id="uidError" class="input-error">UID không hợp lệ. Vui lòng nhập đúng dãy số từ 8 đến 12 chữ số.</div>
+
+        <p class="uid-security-note">
+          <span>🔒</span>
+          <span>Chỉ cần nhập ID nhân vật (UID), <strong>tuyệt đối KHÔNG cung cấp mật khẩu tài khoản</strong>.</span>
+        </p>
+
+        <!-- Kết quả kiểm tra tài khoản may mắn -->
+        <div id="bonusBanner" class="bonus-banner" aria-live="polite">
+          <div class="bonus-banner-head">
+            <span id="bonusTag" class="bonus-tag">Ưu đãi tài khoản</span>
+            <span id="bonusUidLabel" class="bonus-uid-label tabular">UID: —</span>
+          </div>
+          <h3 id="bonusHeadline">—</h3>
+          <p id="bonusSubtext">—</p>
+        </div>
+      </section>
+
+      <!-- Bước 2: Chọn mệnh giá nạp (9 gói chuẩn giá gốc Free Fire VN) -->
+      <section class="card" aria-label="Chọn gói nạp Kim Cương">
+        <div class="card-title-row">
+          <div>
+            <h2>Bước 2: Chọn mệnh giá nạp (Giá gốc Free Fire VN)</h2>
+            <p id="pkgGridSubtitle">Nhập &amp; kiểm tra UID ở Bước 1 để hệ thống tự động cộng số Kim Cương thưởng vào từng gói.</p>
+          </div>
+        </div>
+
+        <div id="pkgGrid" class="pkg-grid"></div>
+
+        <!-- Tóm tắt & Tạo đơn -->
+        <div class="checkout-bar">
+          <div class="checkout-summary">
+            <span class="sum-title" id="checkoutUidLine">Chưa chọn gói hoặc chưa kiểm tra UID</span>
+            <span class="sum-main tabular" id="checkoutKcLine">Vui lòng chọn gói nạp bên trên</span>
+            <span class="sum-price tabular" id="checkoutPriceLine">Thanh toán: 0 đ</span>
+          </div>
+          <button type="button" id="createOrderBtn" class="btn-primary btn-emerald create-order-btn">
+            <span>Tạo đơn nạp ngay</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Lịch sử đơn nạp gần đây (localStorage) -->
+      <section class="card" aria-label="Lịch sử đơn gần đây">
+        <div class="card-title-row">
+          <div>
+            <h2>Lịch sử đơn gần đây (Lưu trên máy)</h2>
+            <p>Xem lại mã đơn, thông tin VietQR và trạng thái xác nhận các đơn bạn vừa tạo.</p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn-secondary btn-sm">Xóa lịch sử</button>
+        </div>
+        <div id="orderHistoryList" class="history-list"></div>
+      </section>
+
+      <p class="topup-disclaimer">
+        Dịch vụ hỗ trợ nạp hộ qua UID độc lập, an toàn không cần mật khẩu, không phải trang chủ chính thức của Garena.
+      </p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- AD SLOT 3: FOOTER BANNER (Dưới chân trang)                          -->
+    <!-- =================================================================== -->
+    <div id="adSlotFooter" class="ad-slot ad-placeholder" data-ad-slot="footer">
+      <strong>Vị trí quảng cáo #3 — Footer Banner</strong>
+      <span>Chèn mã Banner chân trang tại thẻ #adSlotFooter</span>
+    </div>
+
+    <footer class="site-footer">
+      <p><strong>FF Hub Pro</strong> — Công cụ tính độ nhạy chuẩn 0–200 &amp; hỗ trợ nạp hộ qua UID an toàn.</p>
+      <p>Không chỉnh sửa tệp trò chơi, không can thiệp bộ nhớ và không đại diện cho Garena Free Fire.</p>
+    </footer>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: AD-GATE MỞ KHÓA ĐỘ NHẠY                                    -->
+  <!-- =================================================================== -->
+  <div id="adModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="adModalTitle" class="modal-title">Mở khóa bộ độ nhạy miễn phí</h3>
+        <button type="button" id="closeAdModalBtn" class="modal-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- CHÈN MÃ QUẢNG CÁO TẠI ĐÂY (hoặc dán vào AD_CONFIG.MODAL_AD_HTML)  -->
+      <!-- ================================================================= -->
+      <div id="modalAdContainer" class="modal-ad-container">
+        <strong>KHUNG HIỂN THỊ QUẢNG CÁO (AD-GATE)</strong>
+        <p id="modalAdMessage">Đang hiển thị quảng cáo tài trợ. Vui lòng giữ nguyên tab này đến khi bộ đếm kết thúc.</p>
+      </div>
+
+      <div class="countdown-wrap">
+        <div class="countdown-row">
+          <span id="countdownStatus" class="countdown-status">Đang xác nhận quảng cáo...</span>
+          <span id="countdownText" class="countdown-sec tabular">10 giây</span>
+        </div>
+        <div class="progress-track">
+          <div id="countdownBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <button type="button" id="claimUnlockBtn" class="btn-primary" disabled>
+        <span>Vui lòng đợi đếm ngược...</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: THANH TOÁN VIETQR & CHỐT ĐƠN ZALO                          -->
+  <!-- =================================================================== -->
+  <div id="qrModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-dialog qr-modal-dialog">
+      <div class="modal-header">
+        <h3 id="qrModalTitle" class="modal-title">Thanh toán đơn nạp qua VietQR</h3>
+        <button type="button" id="closeQrModalBtn" class="modal-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+
+      <div class="order-receipt tabular">
+        <div class="receipt-row">
+          <span>Mã đơn hàng</span>
+          <strong id="qrOrderId">—</strong>
+        </div>
+        <div class="receipt-row">
+          <span>ID Nhân vật (UID)</span>
+          <strong id="qrOrderUid">—</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Gói gốc + Ưu đãi tài khoản</span>
+          <strong id="qrOrderBreakdown" class="emerald">—</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Tổng Kim Cương nhận</span>
+          <strong id="qrOrderTotalKc" class="emerald">—</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Số tiền cần thanh toán</span>
+          <strong id="qrOrderPrice" class="amber">—</strong>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <img id="vietQrImg" src="" alt="Mã VietQR thanh toán đơn nạp Kim Cương" />
+        <div id="vietQrFallback" class="qr-fallback">
+          Không tải được ảnh QR tự động. Vui lòng chuyển khoản thủ công bằng thông tin bên dưới.
+        </div>
+      </div>
+
+      <div class="bank-memo-box tabular">
+        <div>Ngân hàng: <strong id="qrBankInfo">—</strong></div>
+        <div>Số tài khoản: <strong id="qrAccountNo">—</strong> • Chủ TK: <strong id="qrAccountName">—</strong></div>
+        <div>Nội dung chuyển khoản: <strong id="qrTransferMemo">—</strong></div>
+      </div>
+
+      <div class="bank-copy-grid">
+        <button type="button" id="copyStkBtn" class="btn-secondary bank-copy-btn">Copy STK</button>
+        <button type="button" id="copyAmountBtn" class="btn-secondary bank-copy-btn">Copy Số tiền</button>
+        <button type="button" id="copyMemoBtn" class="btn-secondary bank-copy-btn">Copy Nội dung CK</button>
+      </div>
+
+      <button type="button" id="confirmZaloBtn" class="btn-primary btn-emerald">
+        <span>Tôi đã chuyển khoản — Gửi đơn qua Zalo</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+       * 1. CẤU HÌNH QUẢNG CÁO TẬP TRUNG (MODULE 1 — ĐỘ NHẠY)
+       * ===================================================================== */
+      const AD_CONFIG = {
+        // Bật/Tắt khóa quảng cáo trước khi xem kết quả độ nhạy (true = Bật, false = Mở thẳng)
+        ENABLE_AD_GATE: true,
+
+        // Chế độ mở khóa:
+        // 'countdown'   : Mở Modal chứa quảng cáo + đếm ngược ngay trên trang
+        // 'direct_link' : Mở link quảng cáo (Adsterra / Monetag / Link rút gọn) ở tab mới + đếm ngược xác nhận
+        MODE: 'countdown',
+
+        // Thời gian đếm ngược (giây) trước khi nút "Nhận độ nhạy ngay" sáng lên
+        COUNTDOWN_SECONDS: 10,
+
+        // Tự tạm dừng đếm ngược nếu người dùng chuyển sang tab khác (chế độ 'countdown')
+        PAUSE_WHEN_TAB_HIDDEN: true,
+
+        // Link quảng cáo dùng cho chế độ 'direct_link'
+        DIRECT_LINK_URL: 'https://example.com/your-direct-link-here',
+
+        // Hiện khung nét đứt đánh dấu 3 khe Banner mẫu khi chưa dán mã thật (true = Hiện, false = Ẩn)
+        SHOW_AD_PLACEHOLDERS: false,
+
+        // Tùy chọn: Dán mã HTML/Banner/Iframe quảng cáo trực tiếp vào Modal (để rỗng '' nếu dán vào HTML)
+        MODAL_AD_HTML: ''
+      };
+
+      /* =====================================================================
+       * 2. CẤU HÌNH SHOP NẠP KIM CƯƠNG & VIETQR (MODULE 2 — NẠP KC)
+       * ===================================================================== */
+      const TOPUP_CONFIG = {
+        // Bật/Tắt toàn bộ Tab Nạp Kim Cương (false = Ẩn tab nạp, chỉ chạy web Độ nhạy)
+        ENABLE_TOPUP_TAB: true,
+
+        // Thông tin ngân hàng nhận tiền VietQR (Danh sách mã chuẩn: MB, TPB, VCB, TCB, ACB, BIDV, VPB, ICB...)
+        BANK_ID: 'MB',
+        ACCOUNT_NO: '0777524883',
+        ACCOUNT_NAME: 'TON THAT THANH DAT',
+
+        // Link Zalo chốt đơn của chủ shop (VD: https://zalo.me/0912345678)
+        ZALO_URL: 'https://zalo.me/0777712082',
+
+        // Tùy chọn: URL Webhook nhận JSON đơn hàng (Google Apps Script / Telegram Bot / Make.com). Để '' nếu không dùng.
+        WEBHOOK_URL: '',
+
+        // Chuỗi muối tạo vòng may mắn theo đợt khuyến mãi (Đổi chuỗi này để reset mức thưởng mới cho tất cả UID)
+        BONUS_SALT: 'FF_EVENT_2026',
+
+        // Tỷ lệ nổ Jackpot (+20 đến +50 KC). 0.05 = chính xác 5%; 95% còn lại nhận +5 đến +19 KC
+        JACKPOT_RATE: 0.05,
+
+        // Mệnh giá tối thiểu (VNĐ) để hưởng Jackpot 20–50 KC (0 = mọi gói; sửa thành 50000 nếu chỉ từ gói 50k trở lên)
+        MIN_PRICE_FOR_JACKPOT: 0
+      };
+
+      // Bảng 9 gói nạp cố định đúng giá gốc Free Fire VN
+      const TOPUP_PACKAGES = [
+        { id: 'pkg_5k', price: 5000, kc: 25, badge: '' },
+        { id: 'pkg_10k', price: 10000, kc: 51, badge: '' },
+        { id: 'pkg_20k', price: 20000, kc: 113, badge: '' },
+        { id: 'pkg_50k', price: 50000, kc: 283, badge: 'Phổ biến' },
+        { id: 'pkg_100k', price: 100000, kc: 566, badge: 'Bán chạy' },
+        { id: 'pkg_200k', price: 200000, kc: 1132, badge: '' },
+        { id: 'pkg_500k', price: 500000, kc: 2830, badge: '' },
+        { id: 'pkg_1000k', price: 1000000, kc: 5750, badge: '' },
+        { id: 'pkg_2000k', price: 2000000, kc: 11500, badge: 'VIP' }
+      ];
+
+      /* =====================================================================
+       * 3. CƠ SỞ DỮ LIỆU 124 DÒNG MÁY PHỔ BIẾN (iOS / Android / PC - Giả lập)
+       * [Tên chuẩn, Nền tảng, Hz, Màn hình, General gốc, Nút bắn %, DPI/Con trỏ]
+       * ===================================================================== */
+      const RAW_DEVICES = [
+        // --- APPLE iPHONE (TỪ iPHONE 6 ĐẾN iPHONE 18 PRO MAX + iPAD) ---
+        ['iPhone 6', 'ios', 60, '4.7" LCD', 194, 52, 118],
+        ['iPhone 6 Plus', 'ios', 60, '5.5" LCD', 192, 50, 115],
+        ['iPhone 6s', 'ios', 60, '4.7" LCD', 193, 52, 116],
+        ['iPhone 6s Plus', 'ios', 60, '5.5" LCD', 191, 50, 114],
+        ['iPhone 7', 'ios', 60, '4.7" LCD', 192, 51, 115],
+        ['iPhone 7 Plus', 'ios', 60, '5.5" LCD', 190, 49, 112],
+        ['iPhone 8', 'ios', 60, '4.7" LCD', 191, 51, 114],
+        ['iPhone 8 Plus', 'ios', 60, '5.5" LCD', 189, 49, 110],
+        ['iPhone SE (2016)', 'ios', 60, '4.0" LCD', 195, 54, 120],
+        ['iPhone SE 2 (2020)', 'ios', 60, '4.7" LCD', 190, 51, 112],
+        ['iPhone SE 3 (2022)', 'ios', 60, '4.7" LCD', 189, 51, 110],
+        ['iPhone X', 'ios', 60, '5.8" OLED', 190, 49, 112],
+        ['iPhone XR', 'ios', 60, '6.1" LCD', 192, 49, 114],
+        ['iPhone XS', 'ios', 60, '5.8" OLED', 189, 49, 110],
+        ['iPhone XS Max', 'ios', 60, '6.5" OLED', 188, 47, 108],
+        ['iPhone 11', 'ios', 60, '6.1" LCD', 191, 48, 112],
+        ['iPhone 11 Pro', 'ios', 60, '5.8" OLED', 188, 49, 109],
+        ['iPhone 11 Pro Max', 'ios', 60, '6.5" OLED', 187, 47, 107],
+        ['iPhone 12 mini', 'ios', 60, '5.4" OLED', 188, 51, 110],
+        ['iPhone 12', 'ios', 60, '6.1" OLED', 189, 48, 110],
+        ['iPhone 12 Pro', 'ios', 60, '6.1" OLED', 188, 48, 108],
+        ['iPhone 12 Pro Max', 'ios', 60, '6.7" OLED', 186, 46, 106],
+        ['iPhone 13 mini', 'ios', 60, '5.4" OLED', 187, 50, 109],
+        ['iPhone 13', 'ios', 60, '6.1" OLED', 188, 48, 108],
+        ['iPhone 13 Pro', 'ios', 120, '6.1" ProMotion', 181, 47, 102],
+        ['iPhone 13 Pro Max', 'ios', 120, '6.7" ProMotion', 183, 46, 100],
+        ['iPhone 14', 'ios', 60, '6.1" OLED', 188, 48, 108],
+        ['iPhone 14 Plus', 'ios', 60, '6.7" OLED', 187, 46, 106],
+        ['iPhone 14 Pro', 'ios', 120, '6.1" ProMotion', 180, 47, 101],
+        ['iPhone 14 Pro Max', 'ios', 120, '6.7" ProMotion', 182, 46, 99],
+        ['iPhone 15', 'ios', 60, '6.1" OLED', 187, 48, 107],
+        ['iPhone 15 Plus', 'ios', 60, '6.7" OLED', 186, 46, 105],
+        ['iPhone 15 Pro', 'ios', 120, '6.1" ProMotion', 179, 47, 100],
+        ['iPhone 15 Pro Max', 'ios', 120, '6.7" ProMotion', 181, 45, 98],
+        ['iPhone 16', 'ios', 60, '6.1" OLED', 186, 48, 106],
+        ['iPhone 16 Plus', 'ios', 60, '6.7" OLED', 185, 46, 104],
+        ['iPhone 16 Pro', 'ios', 120, '6.3" ProMotion', 179, 46, 99],
+        ['iPhone 16 Pro Max', 'ios', 120, '6.9" ProMotion', 180, 44, 97],
+        ['iPhone 17', 'ios', 120, '6.3" OLED', 182, 47, 101],
+        ['iPhone 17 Air', 'ios', 120, '6.6" OLED', 181, 46, 99],
+        ['iPhone 17 Pro', 'ios', 120, '6.3" ProMotion', 178, 46, 98],
+        ['iPhone 17 Pro Max', 'ios', 120, '6.9" ProMotion', 179, 44, 96],
+        ['iPhone 18', 'ios', 120, '6.3" OLED', 181, 46, 100],
+        ['iPhone 18 Plus', 'ios', 120, '6.7" OLED', 180, 45, 98],
+        ['iPhone 18 Pro', 'ios', 120, '6.3" ProMotion', 177, 45, 96],
+        ['iPhone 18 Pro Max', 'ios', 120, '6.9" ProMotion', 178, 44, 95],
+        ['iPad Mini 6 / 7', 'ios', 60, '8.3" Liquid Retina', 172, 53, 94],
+        ['iPad Air M1 / M2', 'ios', 60, '10.9" Liquid Retina', 166, 55, 90],
+        ['iPad Pro 11 inch', 'ios', 120, '11" ProMotion', 162, 54, 88],
+        ['iPad Pro 12.9 / 13 inch', 'ios', 120, '13" ProMotion', 158, 56, 85],
+
+        // --- ANDROID: SAMSUNG ---
+        ['Samsung Galaxy A14', 'android', 90, '6.6" PLS', 194, 50, 460],
+        ['Samsung Galaxy A15', 'android', 90, '6.5" AMOLED', 193, 50, 470],
+        ['Samsung Galaxy A24', 'android', 90, '6.5" AMOLED', 191, 49, 480],
+        ['Samsung Galaxy A25 5G', 'android', 120, '6.5" AMOLED', 188, 48, 490],
+        ['Samsung Galaxy A34 5G', 'android', 120, '6.6" AMOLED', 187, 48, 500],
+        ['Samsung Galaxy A35 5G', 'android', 120, '6.6" AMOLED', 186, 48, 500],
+        ['Samsung Galaxy A54', 'android', 120, '6.4" AMOLED', 186, 47, 510],
+        ['Samsung Galaxy A55 5G', 'android', 120, '6.6" AMOLED', 185, 47, 510],
+        ['Samsung Galaxy A73 5G', 'android', 120, '6.7" AMOLED', 186, 46, 520],
+        ['Samsung Galaxy M34 5G', 'android', 120, '6.5" AMOLED', 189, 48, 490],
+        ['Samsung Galaxy M54 5G', 'android', 120, '6.7" AMOLED', 187, 47, 510],
+        ['Samsung Galaxy S20 FE', 'android', 120, '6.5" AMOLED', 186, 48, 520],
+        ['Samsung Galaxy S21 Ultra', 'android', 120, '6.8" Dynamic AMOLED', 184, 46, 540],
+        ['Samsung Galaxy S22 Ultra', 'android', 120, '6.8" Dynamic AMOLED', 183, 46, 540],
+        ['Samsung Galaxy S23 Ultra', 'android', 120, '6.8" Dynamic AMOLED', 182, 45, 550],
+        ['Samsung Galaxy S24 Ultra', 'android', 120, '6.8" Dynamic AMOLED', 181, 45, 550],
+        ['Samsung Galaxy S25 Ultra', 'android', 120, '6.9" Dynamic AMOLED', 180, 44, 560],
+        ['Samsung Galaxy Z Flip5 / 6', 'android', 120, '6.7" Foldable', 184, 46, 510],
+        ['Samsung Galaxy Z Fold5 / 6', 'android', 120, '7.6" Foldable', 170, 52, 480],
+
+        // --- ANDROID: XIAOMI / REDMI / POCO ---
+        ['Redmi 12', 'android', 90, '6.79" IPS', 194, 49, 460],
+        ['Redmi 13C', 'android', 90, '6.74" IPS', 195, 50, 450],
+        ['Redmi Note 11', 'android', 90, '6.43" AMOLED', 191, 49, 480],
+        ['Redmi Note 12', 'android', 120, '6.67" AMOLED', 189, 48, 500],
+        ['Redmi Note 12 Pro', 'android', 120, '6.67" AMOLED', 187, 47, 520],
+        ['Redmi Note 13', 'android', 120, '6.67" AMOLED', 188, 48, 510],
+        ['Redmi Note 13 Pro', 'android', 120, '6.67" AMOLED', 185, 47, 530],
+        ['Redmi Note 14 Pro', 'android', 120, '6.67" AMOLED', 184, 47, 535],
+        ['Redmi K60 / K70', 'android', 120, '6.67" OLED', 182, 46, 550],
+        ['Xiaomi 13T', 'android', 144, '6.67" AMOLED', 180, 46, 540],
+        ['Xiaomi 14', 'android', 120, '6.36" OLED', 181, 47, 530],
+        ['Xiaomi 14 Ultra', 'android', 120, '6.73" OLED', 180, 45, 560],
+        ['POCO X5 Pro', 'android', 120, '6.67" AMOLED', 186, 47, 530],
+        ['POCO X6 Pro', 'android', 120, '6.67" AMOLED', 182, 46, 550],
+        ['POCO F5', 'android', 120, '6.67" AMOLED', 183, 46, 550],
+        ['POCO F6', 'android', 120, '6.67" AMOLED', 181, 46, 560],
+
+        // --- ANDROID: OPPO / VIVO / iQOO / REALME ---
+        ['OPPO A18 / A38', 'android', 90, '6.56" LCD', 194, 50, 450],
+        ['OPPO A58 / A78', 'android', 90, '6.72" FHD+', 191, 49, 480],
+        ['OPPO Reno8 / Reno10', 'android', 120, '6.7" AMOLED', 187, 47, 510],
+        ['OPPO Reno11 / Reno12', 'android', 120, '6.7" AMOLED', 185, 47, 520],
+        ['OPPO Find X7 Ultra', 'android', 120, '6.82" AMOLED', 181, 45, 550],
+        ['Vivo Y17s / Y36', 'android', 90, '6.64" IPS', 193, 50, 460],
+        ['Vivo V29 / V30', 'android', 120, '6.78" AMOLED', 185, 46, 520],
+        ['iQOO Z8 / Z9', 'android', 120, '6.64" LCD/AMOLED', 184, 47, 540],
+        ['iQOO Neo 9', 'android', 144, '6.78" OLED', 179, 46, 550],
+        ['Realme C55 / C67', 'android', 90, '6.72" IPS', 193, 49, 470],
+        ['Realme 11 Pro / 12 Pro+', 'android', 120, '6.7" AMOLED', 186, 47, 520],
+        ['Realme GT Neo 5', 'android', 144, '6.74" AMOLED', 179, 46, 550],
+
+        // --- ANDROID: GAMING & KHÁC ---
+        ['ASUS ROG Phone 6', 'android', 165, '6.78" Gaming AMOLED', 176, 45, 560],
+        ['ASUS ROG Phone 7', 'android', 165, '6.78" Gaming AMOLED', 175, 45, 560],
+        ['ASUS ROG Phone 8 Pro', 'android', 165, '6.78" Gaming AMOLED', 174, 44, 570],
+        ['RedMagic 8 Pro', 'android', 120, '6.8" Gaming AMOLED', 178, 45, 560],
+        ['RedMagic 9 Pro', 'android', 120, '6.8" Gaming AMOLED', 176, 45, 570],
+        ['Tecno Pova 5', 'android', 120, '6.78" IPS', 189, 48, 500],
+        ['Tecno Pova 6 Pro', 'android', 120, '6.78" AMOLED', 186, 47, 520],
+        ['Tecno Camon 30', 'android', 120, '6.78" AMOLED', 187, 47, 510],
+        ['Infinix GT 10 Pro', 'android', 120, '6.67" AMOLED', 185, 47, 530],
+        ['Infinix GT 20 Pro', 'android', 144, '6.78" AMOLED', 181, 46, 540],
+        ['Vsmart Joy 4', 'android', 60, '6.53" IPS', 196, 51, 430],
+        ['Vsmart Active 3', 'android', 60, '6.39" AMOLED', 195, 51, 440],
+        ['Vsmart Aris Pro', 'android', 60, '6.39" AMOLED', 193, 50, 460],
+        ['Google Pixel 7 Pro', 'android', 120, '6.7" OLED', 183, 46, 530],
+        ['Google Pixel 8 Pro', 'android', 120, '6.7" OLED', 182, 46, 540],
+
+        // --- LAPTOP / PC (GIẢ LẬP) ---
+        ['BlueStacks 5 (PC / Laptop)', 'pc', 144, 'Giả lập Windows', 124, 44, 1000],
+        ['BlueStacks 4 (PC / Laptop)', 'pc', 90, 'Giả lập Windows', 128, 45, 800],
+        ['MSI App Player 5', 'pc', 144, 'Giả lập Windows', 122, 44, 1000],
+        ['MSI App Player 4', 'pc', 90, 'Giả lập Windows', 126, 45, 800],
+        ['LDPlayer 9', 'pc', 120, 'Giả lập Windows', 130, 46, 1000],
+        ['LDPlayer 4', 'pc', 90, 'Giả lập Windows', 132, 46, 800],
+        ['NoxPlayer 7', 'pc', 90, 'Giả lập Windows', 134, 47, 800],
+        ['GameLoop PC', 'pc', 90, 'Giả lập Windows', 136, 47, 1000],
+        ['Laptop Gaming 144Hz (BlueStacks 5)', 'pc', 144, 'Laptop Gaming', 120, 44, 1200],
+        ['Laptop Văn Phòng 60Hz (LDPlayer)', 'pc', 60, 'Laptop 60Hz', 138, 48, 800],
+        ['PC Màn Hình 240Hz (BlueStacks 5)', 'pc', 240, 'PC Esports', 114, 42, 1200],
+        ['MacBook / macOS (BlueStacks Air)', 'pc', 120, 'macOS Apple Silicon', 126, 45, 1000]
+      ];
+
+      const DEVICES_DB = RAW_DEVICES.map((d) => ({
+        name: d[0],
+        norm: normalizeText(d[0]),
+        platform: d[1],
+        hz: d[2],
+        screen: d[3],
+        baseGeneral: d[4],
+        fireBtn: d[5],
+        extraMetric: d[6]
+      }));
+
+      const PLAYSTYLES = {
+        balanced: {
+          label: 'Đa năng (Toàn diện)',
+          mod: { general: 0, redDot: -6, scope2x: -16, scope4x: -26, sniper: -54, freeLook: -28 },
+          fireDelta: 0
+        },
+        oneshot: {
+          label: 'One-Shot (Shotgun / Lục bạc)',
+          mod: { general: 8, redDot: 4, scope2x: -18, scope4x: -30, sniper: -58, freeLook: -20 },
+          fireDelta: -3
+        },
+        smg: {
+          label: 'Kéo tâm Tiểu liên (MP40 / UMP)',
+          mod: { general: 5, redDot: 2, scope2x: -10, scope4x: -22, sniper: -56, freeLook: -24 },
+          fireDelta: -1
+        },
+        sniper: {
+          label: 'Bắn tỉa (AWM)',
+          mod: { general: -8, redDot: -12, scope2x: -18, scope4x: -16, sniper: -18, freeLook: -20 },
+          fireDelta: 2
+        }
+      };
+
+      const PLATFORM_LABELS = {
+        ios: 'iPhone / iPad (iOS)',
+        android: 'Android',
+        pc: 'Laptop / PC (Giả lập)'
+      };
+
+      /* =====================================================================
+       * 4. HÀM TIỆN ÍCH CHUNG & BĂM ỔN ĐỊNH (FNV-1a + MURMUR3 AVALANCHE)
+       * ===================================================================== */
+      function normalizeText(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'd')
+          .toLowerCase()
+          .replace(/[^a-z0-9\s.+]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      // Hàm băm 32-bit không dấu có trộn bit (avalanche) giúp phân bố đều tuyệt đối ngay cả với các UID liền kề
+      function deterministicHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        // Murmur3 fmix32 finalizer để đảm bảo phân bố đồng đều 100%
+        h ^= h >>> 16;
+        h = Math.imul(h, 2246822507);
+        h ^= h >>> 13;
+        h = Math.imul(h, 3266489909);
+        h ^= h >>> 16;
+        return h >>> 0;
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.max(min, Math.min(max, Math.round(val)));
+      }
+
+      function formatVnd(amount) {
+        return `${Number(amount || 0).toLocaleString('vi-VN')} đ`;
+      }
+
+      function formatNum(num) {
+        return Number(num || 0).toLocaleString('vi-VN');
+      }
+
+      async function copyTextSafe(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(successMsg);
+        }
+      }
+
+      function detectPlatformFromName(name, fallbackPlatform) {
+        const n = normalizeText(name);
+        if (!n) return fallbackPlatform;
+        if (/\b(iphone|ipad|ios|apple)\b/.test(n)) return 'ios';
+        if (/\b(bluestacks|msi|ldplayer|nox|gameloop|laptop|pc|macbook|macos|windows|asus tuf|acer nitro|lenovo legion|dell|hp|gigabyte|gia lap)\b/.test(n)) {
+          return 'pc';
+        }
+        if (/\b(samsung|galaxy|xiaomi|redmi|poco|oppo|reno|vivo|iqoo|realme|rog|redmagic|tecno|pova|infinix|vsmart|pixel|huawei|honor|oneplus|sony|nokia|motorola)\b/.test(n)) {
+          return 'android';
+        }
+        return fallbackPlatform;
+      }
+
+      /* =====================================================================
+       * 5. THUẬT TOÁN TÍNH ĐỘ NHẠY (MODULE 1)
+       * ===================================================================== */
+      function resolveDeviceProfile(rawName, selectedPlatform) {
+        const cleanName = rawName.trim();
+        const norm = normalizeText(cleanName);
+
+        let match = DEVICES_DB.find((d) => d.norm === norm);
+        if (!match && norm.length >= 4) {
+          const candidates = DEVICES_DB.filter((d) => d.norm.includes(norm) || norm.includes(d.norm));
+          if (candidates.length === 1) match = candidates[0];
+        }
+        if (match) return { ...match, isFallback: false };
+
+        // Fallback phân tích từ khóa + Hash ổn định cho máy lạ
+        const platform = detectPlatformFromName(cleanName, selectedPlatform);
+        const h = deterministicHash(`${norm}|${platform}`);
+        const microJitter = (h % 7) - 3;
+
+        let hz = 60;
+        if (/240\s*hz/.test(norm)) hz = 240;
+        else if (/165\s*hz/.test(norm)) hz = 165;
+        else if (/144\s*hz|rog|redmagic|tuf|legion|nitro|gaming/.test(norm)) hz = 144;
+        else if (/120\s*hz|pro max|ultra|pro|iqoo|poco|neo|gt|15|16|17|18|s2|a5|a3|reno|pova|bluestacks 5|ldplayer 9/.test(norm)) hz = 120;
+        else if (/90\s*hz|note|a1|a2|c5|c6|redmi|bluestacks 4/.test(norm)) hz = 90;
+
+        let screen = 'Màn hình tiêu chuẩn';
+        let baseGeneral = 188;
+        let fireBtn = 48;
+        let extraMetric = 500;
+
+        if (platform === 'ios') {
+          const isIpad = /ipad/.test(norm);
+          const isLarge = /max|plus/.test(norm);
+          const isOld = /\b(6|6s|7|8|se|x|xr|xs|11)\b/.test(norm);
+          if (isIpad) {
+            screen = 'iPad màn lớn';
+            baseGeneral = 164 + microJitter;
+            fireBtn = 54;
+            extraMetric = 90 + (h % 6);
+          } else {
+            screen = isLarge ? '6.7"–6.9" OLED' : isOld ? '4.7"–6.1" Đời thấp' : '6.1"–6.3" OLED';
+            baseGeneral = (hz >= 120 ? 180 : 190) + microJitter;
+            fireBtn = isLarge ? 46 : isOld ? 50 : 48;
+            extraMetric = (hz >= 120 ? 98 : 112) + (h % 7) - 3;
+          }
+        } else if (platform === 'pc') {
+          screen = /laptop/.test(norm) ? 'Laptop Giả lập' : 'PC Giả lập';
+          baseGeneral = (hz >= 144 ? 122 : hz >= 120 ? 128 : 134) + microJitter;
+          fireBtn = 44 + (h % 4);
+          extraMetric = hz >= 120 ? 1000 : 800;
+        } else {
+          const isFlagship = /ultra|pro|rog|redmagic|gt|fold|s2[1-6]|xiaomi 1[3-6]|pixel/.test(norm);
+          screen = isFlagship ? 'AMOLED Cao cấp' : hz >= 90 ? '6.5"–6.7" Phổ thông' : '6.4" Tiêu chuẩn';
+          baseGeneral = (hz >= 144 ? 179 : hz >= 120 ? 185 : hz >= 90 ? 191 : 195) + microJitter;
+          fireBtn = isFlagship ? 46 : 49;
+          extraMetric = isFlagship ? 530 + (h % 35) : hz >= 90 ? 470 + (h % 35) : 430 + (h % 30);
+        }
+
+        return {
+          name: cleanName,
+          norm,
+          platform,
+          hz,
+          screen,
+          baseGeneral: clamp(baseGeneral, 100, 198),
+          fireBtn: clamp(fireBtn, 42, 56),
+          extraMetric,
+          isFallback: true
+        };
+      }
+
+      function computeSensitivity(rawName, selectedPlatform, styleKey) {
+        const profile = resolveDeviceProfile(rawName, selectedPlatform);
+        const style = PLAYSTYLES[styleKey] || PLAYSTYLES.balanced;
+        const h = deterministicHash(`${profile.norm}|${profile.platform}|${styleKey}`);
+
+        const g = profile.baseGeneral;
+        const isPC = profile.platform === 'pc';
+        const pcScopeAdjust = isPC ? -14 : 0;
+
+        const sensi = {
+          general: clamp(g + style.mod.general, 40, 200),
+          redDot: clamp(g + style.mod.redDot + pcScopeAdjust + ((h >>> 2) % 3) - 1, 35, 200),
+          scope2x: clamp(g + style.mod.scope2x + pcScopeAdjust + ((h >>> 4) % 3) - 1, 30, 200),
+          scope4x: clamp(g + style.mod.scope4x + pcScopeAdjust + ((h >>> 6) % 3) - 1, 25, 200),
+          sniper: clamp(g + style.mod.sniper + (isPC ? -10 : 0) + ((h >>> 8) % 5) - 2, 20, 200),
+          freeLook: clamp(g + style.mod.freeLook + ((h >>> 10) % 5) - 2, 30, 200)
+        };
+
+        const fireBtn = clamp(profile.fireBtn + style.fireDelta, 42, 56);
+        const extras = [
+          {
+            label: 'Kích thước nút bắn',
+            value: `${fireBtn}%`,
+            note: 'Đặt ở vùng 1/3 dưới bên phải để dư hành trình kéo tâm lên trên.'
+          }
+        ];
+
+        const tips = [];
+        if (profile.platform === 'ios') {
+          const cursorSpeed = clamp(profile.extraMetric + (styleKey === 'oneshot' ? 4 : styleKey === 'sniper' ? -4 : 0), 80, 120);
+          const cursorMode = profile.hz >= 120 ? 'Chính xác (Precise)' : 'Tinh chỉnh (Refined)';
+          extras.push(
+            {
+              label: 'Con trỏ trượt (iOS)',
+              value: `${cursorSpeed} • ${cursorMode}`,
+              note: 'Cài đặt → Trợ năng → Điều khiển công tắc → Con trỏ trượt (nếu dùng).'
+            },
+            {
+              label: 'Tối ưu màn hình iOS',
+              value: profile.hz >= 120 ? '120Hz ProMotion' : '60Hz Ổn định',
+              note: profile.hz >= 120
+                ? 'Tắt Chế độ nguồn điện thấp để không bị tụt xuống 60Hz; bật Haptic Touch: Nhanh.'
+                : 'Chọn Đồ họa Thấp/Thường + FPS Cao trong game để cảm giác vuốt luôn mượt.'
+            }
+          );
+          tips.push(
+            profile.hz >= 120
+              ? `Màn hình ${profile.hz}Hz trên ${profile.name} rất nhạy — kéo lực vừa dứt khoát, tránh vuốt quá dài gây bay tâm qua đầu.`
+              : `Với màn hình 60Hz trên ${profile.name}, hãy kéo nút bắn hơi gắt hơn ở cự ly gần và giữ máy mát để ổn định FPS.`
+          );
+        } else if (profile.platform === 'android') {
+          const safeDpi = clamp(Math.round((profile.extraMetric + (styleKey === 'oneshot' ? 20 : 0)) / 10) * 10, 410, 600);
+          extras.push(
+            {
+              label: 'DPI an toàn (Chiều rộng nhỏ nhất)',
+              value: `${safeDpi} DPI`,
+              note: 'Ngưỡng an toàn giúp cảm ứng nhạy hơn mà không gây vỡ chữ hay lỗi màn hình Android.'
+            },
+            {
+              label: 'Tần số quét dự kiến',
+              value: `${profile.hz}Hz`,
+              note: 'Bật chế độ hiệu suất cao / Game Booster trước khi vào trận để giảm trễ cảm ứng.'
+            }
+          );
+          tips.push(
+            `Không nên tăng DPI vượt quá ${safeDpi + 60} trên ${profile.name} để tránh lỗi font hệ thống hoặc treo máy.`
+          );
+        } else {
+          const mouseDpi = profile.extraMetric || 1000;
+          const axisX = (1.35 + ((h % 25) / 100)).toFixed(2);
+          const axisY = (0.48 + (((h >>> 3) % 18) / 100) + (styleKey === 'oneshot' ? 0.06 : 0)).toFixed(2);
+          extras.push(
+            {
+              label: 'DPI Chuột & Windows',
+              value: `${mouseDpi} DPI • 6/11`,
+              note: 'Tắt "Enhance pointer precision" trong Mouse Properties của Windows để không lệch gia tốc.'
+            },
+            {
+              label: 'Độ nhạy Giả lập (Trục X / Y)',
+              value: `X: ${axisX}  |  Y: ${axisY}`,
+              note: 'Chỉnh trong Keymapping giả lập để kéo chuột lên đầu đầm tay, không rung tâm.'
+            }
+          );
+          tips.push(
+            `Trên ${profile.name}, khóa FPS ổn định và tinh chỉnh Trục Y tăng/giảm từng mức 0.03 nếu thấy kéo hụt hoặc quá đầu.`
+          );
+        }
+
+        if (styleKey === 'oneshot') {
+          tips.push('Lối chơi One-Shot (M1887/Lục bạc): Đặt tâm gần chân/ngực địch, vuốt móc chữ J dứt khoát rồi đổi súng ngay.');
+        } else if (styleKey === 'smg') {
+          tips.push('Lối chơi Tiểu liên (MP40/UMP): Kéo thẳng mượt lên trên trong 0.3 giây đầu để khóa đầu, sau đó ghìm nhẹ tránh văng đạn.');
+        } else if (styleKey === 'sniper') {
+          tips.push('Lối chơi Bắn tỉa (AWM): Luyện nhịp bật ngắm → lia đón hướng chạy địch → bắn → đổi súng nhanh (Quick-Switch).');
+        } else {
+          tips.push('Lối chơi Đa năng: Cự ly gần vuốt nhanh chữ J, cự ly trung/xa vuốt thẳng chậm và đều tay để đạn ghim vùng đầu.');
+        }
+        tips.push('Nên test 5 phút trong Khu Huấn Luyện: hay bay quá đầu thì giảm Nhìn xung quanh 4–6 điểm; hay ghim ngực thì tăng 4–6 điểm.');
+
+        return {
+          profile,
+          styleKey,
+          styleLabel: style.label,
+          sensi,
+          fireBtn,
+          extras,
+          tips,
+          unlockKey: `${profile.norm}|${profile.platform}`
+        };
+      }
+
+      /* =====================================================================
+       * 6. THUẬT TOÁN TÀI KHOẢN MAY MẮN +5~50 KC (MODULE 2 — CHỐNG SPAM F5)
+       * ===================================================================== */
+      function evaluateUidBonus(uid) {
+        const cleanUid = String(uid || '').replace(/\D/g, '');
+        const salt = String(TOPUP_CONFIG.BONUS_SALT || 'FF_EVENT_2026');
+        const hRoll = deterministicHash(`LUCKY_ROLL|${cleanUid}|${salt}`);
+        const hAmount = deterministicHash(`LUCKY_AMT|${cleanUid}|${salt}`);
+
+        // Xác suất chính xác theo JACKPOT_RATE (0.05 => 500 / 10000 = đúng 5.00%)
+        const rate = Math.max(0, Math.min(1, Number(TOPUP_CONFIG.JACKPOT_RATE) || 0.05));
+        const rollValue = (hRoll % 10000) / 10000;
+        const isJackpotEligible = rollValue < rate;
+
+        // 95% thường: +5 đến +19 KC (15 giá trị) | 5% Jackpot: +20 đến +50 KC (31 giá trị)
+        const normalBonus = 5 + (hAmount % 15);
+        const jackpotBonus = 20 + (hAmount % 31);
+
+        return {
+          uid: cleanUid,
+          isJackpotEligible,
+          normalBonus,
+          jackpotBonus
+        };
+      }
+
+      function getPackageBonus(uidBonusInfo, pkgPrice) {
+        if (!uidBonusInfo) return { bonusKc: 0, isJackpot: false };
+        const minJackpotPrice = Math.max(0, Number(TOPUP_CONFIG.MIN_PRICE_FOR_JACKPOT) || 0);
+        if (uidBonusInfo.isJackpotEligible && pkgPrice >= minJackpotPrice) {
+          return { bonusKc: uidBonusInfo.jackpotBonus, isJackpot: true };
+        }
+        return { bonusKc: uidBonusInfo.normalBonus, isJackpot: false };
+      }
+
+      /* =====================================================================
+       * 7. TRẠNG THÁI ỨNG DỤNG & THAM CHIẾU DOM
+       * ===================================================================== */
+      const state = {
+        activeMainTab: 'sensi',
+        // Module 1
+        platform: 'ios',
+        playstyle: 'balanced',
+        currentResult: null,
+        acItems: [],
+        acIndex: -1,
+        countdownInterval: null,
+        countdownRemaining: 0,
+        countdownPaused: false,
+        // Module 2
+        verifiedUidInfo: null,
+        selectedPkgId: 'pkg_50k',
+        activeOrder: null
+      };
+
+      const dom = {
+        // Ads & Navigation
+        adSlotLeft: document.getElementById('adSlotLeft'),
+        adSlotRight: document.getElementById('adSlotRight'),
+        adSlotTop: document.getElementById('adSlotTop'),
+        adSlotMid: document.getElementById('adSlotMid'),
+        adSlotFooter: document.getElementById('adSlotFooter'),
+        mainTabBar: document.getElementById('mainTabBar'),
+        tabBtnSensi: document.getElementById('tabBtnSensi'),
+        tabBtnTopup: document.getElementById('tabBtnTopup'),
+        panelSensi: document.getElementById('panelSensi'),
+        panelTopup: document.getElementById('panelTopup'),
+
+        // Module 1
+        platformBtns: document.querySelectorAll('.platform-btn'),
+        platformHint: document.getElementById('platformHint'),
+        deviceInput: document.getElementById('deviceInput'),
+        clearInputBtn: document.getElementById('clearInputBtn'),
+        autocompleteList: document.getElementById('autocompleteList'),
+        inputError: document.getElementById('inputError'),
+        quickChips: document.querySelectorAll('.chip-btn'),
+        styleCards: document.querySelectorAll('.style-card'),
+        calculateBtn: document.getElementById('calculateBtn'),
+        analyzingCard: document.getElementById('analyzingCard'),
+        analyzingTitle: document.getElementById('analyzingTitle'),
+        resultSection: document.getElementById('resultSection'),
+        resultDeviceName: document.getElementById('resultDeviceName'),
+        resultBadges: document.getElementById('resultBadges'),
+        resultStatusPill: document.getElementById('resultStatusPill'),
+        lockOverlay: document.getElementById('lockOverlay'),
+        lockOverlayDesc: document.getElementById('lockOverlayDesc'),
+        unlockAdBtn: document.getElementById('unlockAdBtn'),
+        resultBody: document.getElementById('resultBody'),
+        sensiGrid: document.getElementById('sensiGrid'),
+        extrasGrid: document.getElementById('extrasGrid'),
+        tipsList: document.getElementById('tipsList'),
+        copyAllBtn: document.getElementById('copyAllBtn'),
+        recalcBtn: document.getElementById('recalcBtn'),
+
+        // Ad-Gate Modal
+        adModalBackdrop: document.getElementById('adModalBackdrop'),
+        closeAdModalBtn: document.getElementById('closeAdModalBtn'),
+        modalAdContainer: document.getElementById('modalAdContainer'),
+        modalAdMessage: document.getElementById('modalAdMessage'),
+        countdownStatus: document.getElementById('countdownStatus'),
+        countdownText: document.getElementById('countdownText'),
+        countdownBar: document.getElementById('countdownBar'),
+        claimUnlockBtn: document.getElementById('claimUnlockBtn'),
+
+        // Module 2
+        uidInput: document.getElementById('uidInput'),
+        checkUidBtn: document.getElementById('checkUidBtn'),
+        uidError: document.getElementById('uidError'),
+        bonusBanner: document.getElementById('bonusBanner'),
+        bonusTag: document.getElementById('bonusTag'),
+        bonusUidLabel: document.getElementById('bonusUidLabel'),
+        bonusHeadline: document.getElementById('bonusHeadline'),
+        bonusSubtext: document.getElementById('bonusSubtext'),
+        pkgGridSubtitle: document.getElementById('pkgGridSubtitle'),
+        pkgGrid: document.getElementById('pkgGrid'),
+        checkoutUidLine: document.getElementById('checkoutUidLine'),
+        checkoutKcLine: document.getElementById('checkoutKcLine'),
+        checkoutPriceLine: document.getElementById('checkoutPriceLine'),
+        createOrderBtn: document.getElementById('createOrderBtn'),
+        clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+        orderHistoryList: document.getElementById('orderHistoryList'),
+
+        // VietQR Modal
+        qrModalBackdrop: document.getElementById('qrModalBackdrop'),
+        closeQrModalBtn: document.getElementById('closeQrModalBtn'),
+        qrOrderId: document.getElementById('qrOrderId'),
+        qrOrderUid: document.getElementById('qrOrderUid'),
+        qrOrderBreakdown: document.getElementById('qrOrderBreakdown'),
+        qrOrderTotalKc: document.getElementById('qrOrderTotalKc'),
+        qrOrderPrice: document.getElementById('qrOrderPrice'),
+        vietQrImg: document.getElementById('vietQrImg'),
+        vietQrFallback: document.getElementById('vietQrFallback'),
+        qrBankInfo: document.getElementById('qrBankInfo'),
+        qrAccountNo: document.getElementById('qrAccountNo'),
+        qrAccountName: document.getElementById('qrAccountName'),
+        qrTransferMemo: document.getElementById('qrTransferMemo'),
+        copyStkBtn: document.getElementById('copyStkBtn'),
+        copyAmountBtn: document.getElementById('copyAmountBtn'),
+        copyMemoBtn: document.getElementById('copyMemoBtn'),
+        confirmZaloBtn: document.getElementById('confirmZaloBtn'),
+
+        // Toast
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2600);
+      }
+
+      /* =====================================================================
+       * 8. KHỞI TẠO TAB CHÍNH & BANNER QUẢNG CÁO
+       * ===================================================================== */
+      function switchMainTab(tab) {
+        if (tab === 'topup' && !TOPUP_CONFIG.ENABLE_TOPUP_TAB) return;
+        state.activeMainTab = tab;
+        const isSensi = tab === 'sensi';
+        dom.tabBtnSensi.classList.toggle('active', isSensi);
+        dom.tabBtnSensi.setAttribute('aria-selected', String(isSensi));
+        dom.tabBtnTopup.classList.toggle('active', !isSensi);
+        dom.tabBtnTopup.setAttribute('aria-selected', String(!isSensi));
+        dom.panelSensi.classList.toggle('active', isSensi);
+        dom.panelTopup.classList.toggle('active', !isSensi);
+      }
+
+      dom.tabBtnSensi.addEventListener('click', () => switchMainTab('sensi'));
+      dom.tabBtnTopup.addEventListener('click', () => switchMainTab('topup'));
+
+      function initConfigUI() {
+        // Ẩn toàn bộ Module 2 nếu ENABLE_TOPUP_TAB = false
+        if (!TOPUP_CONFIG.ENABLE_TOPUP_TAB) {
+          dom.mainTabBar.classList.add('hidden');
+          dom.panelTopup.classList.remove('active');
+          dom.panelSensi.classList.add('active');
+        }
+
+        // Quản lý 3 khe Banner ngang
+        [dom.adSlotTop, dom.adSlotMid, dom.adSlotFooter].forEach((slot) => {
+          if (!AD_CONFIG.SHOW_AD_PLACEHOLDERS && slot.classList.contains('ad-placeholder')) {
+            slot.classList.add('ad-hidden');
+          }
+        });
+
+        // Quản lý 2 cột quảng cáo dọc 160x600 (KHÔNG dùng innerHTML để giữ nguyên hoạt động thẻ <script>)
+        [dom.adSlotLeft, dom.adSlotRight].forEach((slot) => {
+          if (!slot) return;
+          const placeholderInner = slot.querySelector('.side-ad-placeholder-inner');
+          const hasRealAd = Array.from(slot.children).some(
+            (el) => !el.classList.contains('side-ad-placeholder-inner')
+          );
+
+          if (hasRealAd) {
+            if (placeholderInner) placeholderInner.style.display = 'none';
+            slot.classList.remove('is-placeholder', 'ad-hidden');
+          } else if (AD_CONFIG.SHOW_AD_PLACEHOLDERS) {
+            slot.classList.add('is-placeholder');
+            slot.classList.remove('ad-hidden');
+            if (placeholderInner) placeholderInner.style.display = 'flex';
+          } else {
+            slot.classList.add('ad-hidden');
+            slot.classList.remove('is-placeholder');
+          }
+        });
+
+        if (AD_CONFIG.MODAL_AD_HTML && AD_CONFIG.MODAL_AD_HTML.trim()) {
+          dom.modalAdContainer.innerHTML = AD_CONFIG.MODAL_AD_HTML;
+        }
+      }
+
+      /* =====================================================================
+       * 9. LOGIC MODULE 1 — TÌM KIẾM, HIỂN THỊ KẾT QUẢ & AD-GATE
+       * ===================================================================== */
+      function isDeviceUnlocked(unlockKey) {
+        if (!AD_CONFIG.ENABLE_AD_GATE) return true;
+        try {
+          const list = JSON.parse(sessionStorage.getItem('ff_sensi_unlocked_v2') || '[]');
+          return Array.isArray(list) && list.includes(unlockKey);
+        } catch {
+          return false;
+        }
+      }
+
+      function markDeviceUnlocked(unlockKey) {
+        try {
+          const list = JSON.parse(sessionStorage.getItem('ff_sensi_unlocked_v2') || '[]');
+          const arr = Array.isArray(list) ? list : [];
+          if (!arr.includes(unlockKey)) arr.push(unlockKey);
+          sessionStorage.setItem('ff_sensi_unlocked_v2', JSON.stringify(arr));
+        } catch {
+          // Bỏ qua nếu bị chặn
+        }
+      }
+
+      function setPlatform(platform, fromAuto = false) {
+        state.platform = platform;
+        dom.platformBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.platform === platform));
+        dom.platformHint.textContent = fromAuto
+          ? `Đã tự nhận diện: ${PLATFORM_LABELS[platform]}`
+          : `Đang chọn: ${PLATFORM_LABELS[platform]}`;
+      }
+
+      dom.platformBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setPlatform(btn.dataset.platform, false);
+          if (document.activeElement === dom.deviceInput) renderAutocomplete(dom.deviceInput.value);
+        });
+      });
+
+      dom.styleCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          state.playstyle = card.dataset.style;
+          dom.styleCards.forEach((c) => c.classList.toggle('active', c === card));
+        });
+      });
+
+      function filterDevices(query) {
+        const q = normalizeText(query);
+        if (!q) return DEVICES_DB.filter((d) => d.platform === state.platform).slice(0, 10);
+
+        const tokens = q.split(' ').filter(Boolean);
+        const scored = [];
+        for (const d of DEVICES_DB) {
+          let score = 0;
+          if (d.norm === q) score = 100;
+          else if (d.norm.startsWith(q)) score = 80;
+          else if (d.norm.includes(q)) score = 60;
+          else if (tokens.every((t) => d.norm.includes(t))) score = 45;
+          if (score > 0) {
+            if (d.platform === state.platform) score += 5;
+            scored.push({ device: d, score });
+          }
+        }
+        scored.sort((a, b) => b.score - a.score || a.device.name.length - b.device.name.length);
+        return scored.slice(0, 12).map((item) => item.device);
+      }
+
+      function closeAutocomplete() {
+        dom.autocompleteList.classList.remove('open');
+        dom.deviceInput.setAttribute('aria-expanded', 'false');
+        state.acIndex = -1;
+      }
+
+      function renderAutocomplete(query) {
+        const matches = filterDevices(query);
+        state.acItems = matches;
+        state.acIndex = -1;
+
+        if (!matches.length) {
+          const safeText = query.trim().replace(/[<>&"]/g, '');
+          dom.autocompleteList.innerHTML = `
+            <div class="ac-empty">
+              Chưa có sẵn trong danh sách — Hệ thống sẽ tự động phân tích thông số chuẩn cho <strong>${safeText}</strong> khi bạn bấm Tính toán.
+            </div>
+          `;
+        } else {
+          dom.autocompleteList.innerHTML = matches
+            .map(
+              (d, idx) => `
+              <div class="ac-item" role="option" data-ac-idx="${idx}">
+                <span class="ac-name">${d.name}</span>
+                <span class="ac-meta">${d.hz}Hz • ${d.platform === 'ios' ? 'iOS' : d.platform === 'pc' ? 'PC/Giả lập' : 'Android'}</span>
+              </div>
+            `
+            )
+            .join('');
+        }
+        dom.autocompleteList.classList.add('open');
+        dom.deviceInput.setAttribute('aria-expanded', 'true');
+      }
+
+      function selectAutocompleteItem(device) {
+        dom.deviceInput.value = device.name;
+        dom.clearInputBtn.classList.add('visible');
+        dom.inputError.classList.remove('visible');
+        setPlatform(device.platform, true);
+        closeAutocomplete();
+      }
+
+      dom.deviceInput.addEventListener('input', () => {
+        const val = dom.deviceInput.value;
+        dom.clearInputBtn.classList.toggle('visible', val.length > 0);
+        dom.inputError.classList.remove('visible');
+        const detected = detectPlatformFromName(val, state.platform);
+        if (detected !== state.platform) setPlatform(detected, true);
+        renderAutocomplete(val);
+      });
+
+      dom.deviceInput.addEventListener('focus', () => renderAutocomplete(dom.deviceInput.value));
+
+      dom.deviceInput.addEventListener('keydown', (e) => {
+        if (!dom.autocompleteList.classList.contains('open')) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            triggerCalculation();
+          }
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!state.acItems.length) return;
+          state.acIndex = (state.acIndex + 1) % state.acItems.length;
+          updateAcHighlight();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!state.acItems.length) return;
+          state.acIndex = (state.acIndex - 1 + state.acItems.length) % state.acItems.length;
+          updateAcHighlight();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (state.acIndex >= 0 && state.acItems[state.acIndex]) {
+            selectAutocompleteItem(state.acItems[state.acIndex]);
+          } else {
+            closeAutocomplete();
+            triggerCalculation();
+          }
+        } else if (e.key === 'Escape') {
+          closeAutocomplete();
+        }
+      });
+
+      function updateAcHighlight() {
+        const nodes = dom.autocompleteList.querySelectorAll('.ac-item');
+        nodes.forEach((n, i) => {
+          const active = i === state.acIndex;
+          n.classList.toggle('highlighted', active);
+          if (active) n.scrollIntoView({ block: 'nearest' });
+        });
+      }
+
+      dom.autocompleteList.addEventListener('mousedown', (e) => {
+        const item = e.target.closest('.ac-item');
+        if (!item) return;
+        e.preventDefault();
+        const idx = Number(item.dataset.acIdx);
+        if (state.acItems[idx]) selectAutocompleteItem(state.acItems[idx]);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrapper')) closeAutocomplete();
+      });
+
+      dom.clearInputBtn.addEventListener('click', () => {
+        dom.deviceInput.value = '';
+        dom.clearInputBtn.classList.remove('visible');
+        dom.deviceInput.focus();
+        renderAutocomplete('');
+      });
+
+      dom.quickChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const name = chip.dataset.quick;
+          dom.deviceInput.value = name;
+          dom.clearInputBtn.classList.add('visible');
+          dom.inputError.classList.remove('visible');
+          setPlatform(detectPlatformFromName(name, state.platform), true);
+          closeAutocomplete();
+        });
+      });
+
+      const SENSI_FIELDS = [
+        { key: 'general', label: 'Nhìn xung quanh', sub: 'General — Kéo tâm chính' },
+        { key: 'redDot', label: 'Red Dot', sub: 'Bám đầu khi không bật ngắm' },
+        { key: 'scope2x', label: 'Ống ngắm 2x', sub: 'Kéo tâm tầm trung' },
+        { key: 'scope4x', label: 'Ống ngắm 4x', sub: 'Ổn định súng trường tầm xa' },
+        { key: 'sniper', label: 'Ống ngắm súng bắn tỉa', sub: 'Sniper Scope (AWM / M82B)' },
+        { key: 'freeLook', label: 'Nhìn tự do', sub: 'Free Look — Xoay góc nhìn' }
+      ];
+
+      function renderResult(res) {
+        state.currentResult = res;
+        const unlocked = isDeviceUnlocked(res.unlockKey);
+
+        dom.resultDeviceName.textContent = res.profile.name;
+        dom.resultBadges.innerHTML = `
+          <span class="meta-pill accent">${PLATFORM_LABELS[res.profile.platform]}</span>
+          <span class="meta-pill">${res.profile.hz}Hz • ${res.profile.screen}</span>
+          <span class="meta-pill">${res.styleLabel}</span>
+          ${res.profile.isFallback ? '<span class="meta-pill">Phân tích tự động</span>' : '<span class="meta-pill">Dữ liệu chuẩn hóa</span>'}
+        `;
+
+        dom.sensiGrid.innerHTML = SENSI_FIELDS.map((f) => {
+          const val = res.sensi[f.key];
+          const pct = Math.round((val / 200) * 100);
+          return `
+            <div class="sensi-card">
+              <div class="sensi-top">
+                <div>
+                  <span class="sensi-label">${f.label}</span>
+                  <span class="sensi-sub">${f.sub}</span>
+                </div>
+                <div class="tabular">
+                  <span class="sensi-value">${unlocked ? val : '•••'}</span><span class="sensi-max">/200</span>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${unlocked ? pct : 76}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        dom.extrasGrid.innerHTML = res.extras
+          .map(
+            (ex) => `
+            <div class="extra-box">
+              <div class="extra-label">${ex.label}</div>
+              <div class="extra-value tabular">${unlocked ? ex.value : '••••••'}</div>
+              <p class="extra-note">${ex.note}</p>
+            </div>
+          `
+          )
+          .join('');
+
+        dom.tipsList.innerHTML = '';
+        res.tips.forEach((t) => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          dom.tipsList.appendChild(li);
+        });
+
+        if (unlocked) {
+          dom.resultBody.classList.remove('is-locked');
+          dom.lockOverlay.classList.remove('visible');
+          dom.resultStatusPill.textContent = 'Đã mở khóa';
+          dom.resultStatusPill.className = 'status-pill unlocked';
+          dom.copyAllBtn.disabled = false;
+        } else {
+          dom.resultBody.classList.add('is-locked');
+          dom.lockOverlay.classList.add('visible');
+          dom.resultStatusPill.textContent = 'Chưa mở khóa';
+          dom.resultStatusPill.className = 'status-pill locked';
+          dom.copyAllBtn.disabled = true;
+          dom.lockOverlayDesc.textContent =
+            AD_CONFIG.MODE === 'direct_link'
+              ? `Nhấn nút bên dưới để mở trang tài trợ và chờ ${AD_CONFIG.COUNTDOWN_SECONDS} giây xác nhận để xem trọn bộ độ nhạy cho ${res.profile.name}.`
+              : `Xem quảng cáo ngắn (${AD_CONFIG.COUNTDOWN_SECONDS} giây) để mở khóa trọn bộ 6 chỉ số độ nhạy và thông số tối ưu cho ${res.profile.name}.`;
+        }
+
+        dom.adSlotMid.classList.remove('ad-mid-hidden');
+        dom.resultSection.classList.add('visible');
+        dom.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      let analyzeTimer = null;
+      function triggerCalculation() {
+        const rawName = dom.deviceInput.value.trim();
+        if (!rawName) {
+          dom.inputError.classList.add('visible');
+          dom.deviceInput.focus();
+          return;
+        }
+        closeAutocomplete();
+        dom.inputError.classList.remove('visible');
+        dom.resultSection.classList.remove('visible');
+        dom.analyzingTitle.textContent = `Đang phân tích cấu hình ${rawName}...`;
+        dom.analyzingCard.classList.add('visible');
+        dom.calculateBtn.disabled = true;
+
+        clearTimeout(analyzeTimer);
+        analyzeTimer = setTimeout(() => {
+          const result = computeSensitivity(rawName, state.platform, state.playstyle);
+          dom.analyzingCard.classList.remove('visible');
+          dom.calculateBtn.disabled = false;
+          renderResult(result);
+        }, 900);
+      }
+
+      dom.calculateBtn.addEventListener('click', triggerCalculation);
+
+      function stopCountdown() {
+        if (state.countdownInterval) {
+          clearInterval(state.countdownInterval);
+          state.countdownInterval = null;
+        }
+      }
+
+      function openAdModal() {
+        if (!state.currentResult) return;
+
+        if (AD_CONFIG.MODE === 'direct_link' && AD_CONFIG.DIRECT_LINK_URL) {
+          window.open(AD_CONFIG.DIRECT_LINK_URL, '_blank', 'noopener,noreferrer');
+          if (!AD_CONFIG.MODAL_AD_HTML && dom.modalAdMessage) {
+            dom.modalAdMessage.textContent =
+              'Trang quảng cáo đã mở ở tab mới. Vui lòng đợi hệ thống xác nhận hoàn tất để mở khóa kết quả.';
+          }
+        } else if (!AD_CONFIG.MODAL_AD_HTML && dom.modalAdMessage) {
+          dom.modalAdMessage.textContent =
+            'Đang hiển thị quảng cáo tài trợ. Vui lòng giữ nguyên trang này đến khi bộ đếm kết thúc.';
+        }
+
+        const totalSec = Math.max(1, Number(AD_CONFIG.COUNTDOWN_SECONDS) || 10);
+        state.countdownRemaining = totalSec;
+        state.countdownPaused = false;
+
+        dom.claimUnlockBtn.disabled = true;
+        dom.claimUnlockBtn.querySelector('span').textContent = `Vui lòng đợi ${totalSec} giây...`;
+        dom.countdownText.textContent = `${totalSec} giây`;
+        dom.countdownStatus.textContent = 'Đang xác nhận quảng cáo...';
+        dom.countdownStatus.classList.remove('paused');
+        dom.countdownBar.style.width = '0%';
+        dom.adModalBackdrop.classList.add('open');
+
+        stopCountdown();
+        state.countdownInterval = setInterval(() => {
+          const shouldPause =
+            AD_CONFIG.MODE === 'countdown' &&
+            AD_CONFIG.PAUSE_WHEN_TAB_HIDDEN &&
+            document.visibilityState === 'hidden';
+
+          if (shouldPause) {
+            state.countdownPaused = true;
+            dom.countdownStatus.textContent = 'Đang tạm dừng — Vui lòng giữ tab này mở';
+            dom.countdownStatus.classList.add('paused');
+            return;
+          }
+
+          if (state.countdownPaused) {
+            state.countdownPaused = false;
+            dom.countdownStatus.textContent = 'Đang xác nhận quảng cáo...';
+            dom.countdownStatus.classList.remove('paused');
+          }
+
+          state.countdownRemaining -= 1;
+          const elapsed = totalSec - Math.max(0, state.countdownRemaining);
+          dom.countdownBar.style.width = `${Math.min(100, Math.round((elapsed / totalSec) * 100))}%`;
+
+          if (state.countdownRemaining <= 0) {
+            stopCountdown();
+            dom.countdownText.textContent = 'Hoàn tất!';
+            dom.countdownStatus.textContent = 'Quảng cáo đã được xác nhận';
+            dom.claimUnlockBtn.disabled = false;
+            dom.claimUnlockBtn.querySelector('span').textContent = 'Nhận độ nhạy ngay';
+          } else {
+            dom.countdownText.textContent = `${state.countdownRemaining} giây`;
+            dom.claimUnlockBtn.querySelector('span').textContent = `Vui lòng đợi ${state.countdownRemaining} giây...`;
+          }
+        }, 1000);
+      }
+
+      function closeAdModal() {
+        stopCountdown();
+        dom.adModalBackdrop.classList.remove('open');
+      }
+
+      dom.unlockAdBtn.addEventListener('click', openAdModal);
+      dom.closeAdModalBtn.addEventListener('click', closeAdModal);
+
+      dom.claimUnlockBtn.addEventListener('click', () => {
+        if (!state.currentResult || dom.claimUnlockBtn.disabled) return;
+        markDeviceUnlocked(state.currentResult.unlockKey);
+        closeAdModal();
+        renderResult(state.currentResult);
+        showToast(`Đã mở khóa độ nhạy chuẩn cho ${state.currentResult.profile.name}!`);
+      });
+
+      dom.copyAllBtn.addEventListener('click', () => {
+        if (!state.currentResult || !isDeviceUnlocked(state.currentResult.unlockKey)) return;
+        const r = state.currentResult;
+        const extraLines = r.extras.map((ex) => `• ${ex.label}: ${ex.value}`).join('\n');
+        const text = [
+          `🎯 ĐỘ NHẠY FREE FIRE CHUẨN 0–200`,
+          `Thiết bị: ${r.profile.name} (${PLATFORM_LABELS[r.profile.platform]} • ${r.profile.hz}Hz)`,
+          `Lối chơi: ${r.styleLabel}`,
+          `--------------------------`,
+          `• Nhìn xung quanh: ${r.sensi.general}/200`,
+          `• Red Dot: ${r.sensi.redDot}/200`,
+          `• Ống ngắm 2x: ${r.sensi.scope2x}/200`,
+          `• Ống ngắm 4x: ${r.sensi.scope4x}/200`,
+          `• Ống ngắm súng bắn tỉa: ${r.sensi.sniper}/200`,
+          `• Nhìn tự do: ${r.sensi.freeLook}/200`,
+          `--------------------------`,
+          extraLines
+        ].join('\n');
+        copyTextSafe(text, 'Đã sao chép toàn bộ thông số!');
+      });
+
+      dom.recalcBtn.addEventListener('click', () => {
+        dom.deviceInput.value = '';
+        dom.clearInputBtn.classList.remove('visible');
+        dom.deviceInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => dom.deviceInput.focus(), 300);
+      });
+
+      /* =====================================================================
+       * 10. LOGIC MODULE 2 — SHOP NẠP KIM CƯƠNG + VIETQR + LỊCH SỬ ĐƠN
+       * ===================================================================== */
+      const ORDER_STORAGE_KEY = 'ff_topup_orders_v1';
+
+      function loadOrders() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveOrders(list) {
+        try {
+          localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(list.slice(0, 15)));
+        } catch {
+          // Bỏ qua nếu localStorage đầy
+        }
+      }
+
+      function renderPackages() {
+        const info = state.verifiedUidInfo;
+        dom.pkgGrid.innerHTML = TOPUP_PACKAGES.map((pkg) => {
+          const isSelected = pkg.id === state.selectedPkgId;
+          const bonusData = getPackageBonus(info, pkg.price);
+          const totalKc = pkg.kc + bonusData.bonusKc;
+
+          let bonusBadgeHtml = '<span class="pkg-bonus-pill pending">+5~50 KC (Nhập UID)</span>';
+          let totalLineHtml = '<span class="pkg-total-line">Kiểm tra UID để xem thưởng</span>';
+
+          if (info) {
+            bonusBadgeHtml = bonusData.isJackpot
+              ? `<span class="pkg-bonus-pill jackpot tabular">+${bonusData.bonusKc} KC (TOP 5%)</span>`
+              : `<span class="pkg-bonus-pill tabular">+${bonusData.bonusKc} KC tặng thêm</span>`;
+            totalLineHtml = `<span class="pkg-total-line tabular">Tổng nhận: <strong>${formatNum(totalKc)} KC</strong></span>`;
+          }
+
+          const badgeHtml = pkg.badge
+            ? `<span class="pkg-badge ${pkg.badge === 'VIP' ? 'vip' : ''}">${pkg.badge}</span>`
+            : '';
+
+          return `
+            <button type="button" class="pkg-card ${isSelected ? 'selected' : ''}" data-pkg-id="${pkg.id}">
+              ${badgeHtml}
+              <div class="pkg-kc tabular">${formatNum(pkg.kc)} KC</div>
+              ${bonusBadgeHtml}
+              ${totalLineHtml}
+              <div class="pkg-price tabular">${formatVnd(pkg.price)}</div>
+            </button>
+          `;
+        }).join('');
+
+        updateCheckoutSummary();
+      }
+
+      function updateCheckoutSummary() {
+        const pkg = TOPUP_PACKAGES.find((p) => p.id === state.selectedPkgId) || TOPUP_PACKAGES[3];
+        const info = state.verifiedUidInfo;
+        const bonusData = getPackageBonus(info, pkg.price);
+        const totalKc = pkg.kc + bonusData.bonusKc;
+
+        if (!info) {
+          dom.checkoutUidLine.textContent = `Gói đang chọn: ${formatNum(pkg.kc)} KC — Chưa kiểm tra UID`;
+          dom.checkoutKcLine.innerHTML = `${formatNum(pkg.kc)} KC <span class="kc-plus">(+5~50 KC sau khi kiểm tra UID)</span>`;
+        } else {
+          dom.checkoutUidLine.textContent = `UID nhận KC: ${info.uid}`;
+          dom.checkoutKcLine.innerHTML = `${formatNum(pkg.kc)} KC <span class="kc-plus">+ ${bonusData.bonusKc} KC = ${formatNum(totalKc)} KC</span>`;
+        }
+        dom.checkoutPriceLine.textContent = `Số tiền thanh toán: ${formatVnd(pkg.price)}`;
+      }
+
+      dom.uidInput.addEventListener('input', () => {
+        const digitsOnly = dom.uidInput.value.replace(/\D/g, '').slice(0, 12);
+        if (dom.uidInput.value !== digitsOnly) dom.uidInput.value = digitsOnly;
+        dom.uidError.classList.remove('visible');
+
+        // Nếu người dùng đổi UID khác với UID đã kiểm tra -> reset trạng thái banner để kiểm tra lại
+        if (state.verifiedUidInfo && state.verifiedUidInfo.uid !== digitsOnly) {
+          state.verifiedUidInfo = null;
+          dom.bonusBanner.classList.remove('visible', 'jackpot');
+          dom.pkgGridSubtitle.textContent = 'Bấm "Kiểm tra ưu đãi tài khoản" để tính số Kim Cương cộng thêm cho UID mới.';
+          renderPackages();
+        }
+      });
+
+      dom.uidInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleCheckUid();
+        }
+      });
+
+      function handleCheckUid() {
+        const uid = dom.uidInput.value.trim();
+        if (!/^\d{8,12}$/.test(uid)) {
+          dom.uidError.classList.add('visible');
+          dom.uidInput.focus();
+          return false;
+        }
+
+        dom.uidError.classList.remove('visible');
+        const info = evaluateUidBonus(uid);
+        state.verifiedUidInfo = info;
+
+        const minJackpot = Math.max(0, Number(TOPUP_CONFIG.MIN_PRICE_FOR_JACKPOT) || 0);
+        dom.bonusUidLabel.textContent = `UID: ${info.uid}`;
+
+        if (info.isJackpotEligible) {
+          dom.bonusBanner.classList.add('visible', 'jackpot');
+          dom.bonusTag.textContent = '★ TOP 5% MAY MẮN';
+          dom.bonusHeadline.textContent = `Chúc mừng! UID của bạn thuộc Top 5% tài khoản may mắn hôm nay (+${info.jackpotBonus} KC)`;
+          dom.bonusSubtext.textContent =
+            minJackpot > 0
+              ? `Áp dụng tặng ngay +${info.jackpotBonus} KC cho các gói từ ${formatVnd(minJackpot)} trở lên (và +${info.normalBonus} KC cho gói nhỏ hơn). Mức thưởng cố định theo UID.`
+              : `Áp dụng tặng ngay +${info.jackpotBonus} KC cho mọi mệnh giá bên dưới. Mức thưởng được khóa cố định theo UID trong đợt khuyến mãi.`;
+        } else {
+          dom.bonusBanner.classList.add('visible');
+          dom.bonusBanner.classList.remove('jackpot');
+          dom.bonusTag.textContent = '✓ ĐÃ KÍCH HOẠT ƯU ĐÃI';
+          dom.bonusHeadline.textContent = `UID hợp lệ! Tài khoản của bạn được cộng thêm +${info.normalBonus} KC`;
+          dom.bonusSubtext.textContent = `Số Kim Cương tặng thêm (+${info.normalBonus} KC) đã được cộng tự động vào tất cả 9 gói nạp bên dưới.`;
+        }
+
+        dom.pkgGridSubtitle.textContent = `Đã áp dụng ưu đãi cho UID ${info.uid}. Chọn 1 gói nạp bên dưới để tạo mã VietQR.`;
+        renderPackages();
+        showToast(
+          info.isJackpotEligible
+            ? `Chúc mừng! UID thuộc Top 5% nhận +${info.jackpotBonus} KC!`
+            : `Đã kích hoạt ưu đãi +${info.normalBonus} KC cho UID ${info.uid}`
+        );
+        return true;
+      }
+
+      dom.checkUidBtn.addEventListener('click', handleCheckUid);
+
+      dom.pkgGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.pkg-card');
+        if (!card) return;
+        state.selectedPkgId = card.dataset.pkgId;
+        renderPackages();
+      });
+
+      function generateOrderCode() {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        const tail = String(Date.now()).slice(-2);
+        return `DH${rand}${tail}`;
+      }
+
+      function buildVietQrUrl(order) {
+        const bank = encodeURIComponent(TOPUP_CONFIG.BANK_ID);
+        const acc = encodeURIComponent(TOPUP_CONFIG.ACCOUNT_NO);
+        const memo = encodeURIComponent(order.memo);
+        const name = encodeURIComponent(TOPUP_CONFIG.ACCOUNT_NAME);
+        return `https://img.vietqr.io/image/${bank}-${acc}-compact2.png?amount=${order.price}&addInfo=${memo}&accountName=${name}`;
+      }
+
+      function openOrderModal(order) {
+        state.activeOrder = order;
+        dom.qrOrderId.textContent = order.orderId;
+        dom.qrOrderUid.textContent = order.uid;
+        dom.qrOrderBreakdown.textContent = `${formatNum(order.baseKc)} KC + ${order.bonusKc} KC${order.isJackpot ? ' (Top 5%)' : ''}`;
+        dom.qrOrderTotalKc.textContent = `${formatNum(order.totalKc)} KC`;
+        dom.qrOrderPrice.textContent = formatVnd(order.price);
+
+        dom.qrBankInfo.textContent = TOPUP_CONFIG.BANK_ID;
+        dom.qrAccountNo.textContent = TOPUP_CONFIG.ACCOUNT_NO;
+        dom.qrAccountName.textContent = TOPUP_CONFIG.ACCOUNT_NAME;
+        dom.qrTransferMemo.textContent = order.memo;
+
+        dom.vietQrFallback.style.display = 'none';
+        dom.vietQrImg.style.display = 'block';
+        dom.vietQrImg.src = buildVietQrUrl(order);
+        dom.vietQrImg.onerror = () => {
+          dom.vietQrImg.style.display = 'none';
+          dom.vietQrFallback.style.display = 'block';
+        };
+
+        dom.qrModalBackdrop.classList.add('open');
+      }
+
+      function closeOrderModal() {
+        dom.qrModalBackdrop.classList.remove('open');
+      }
+
+      dom.closeQrModalBtn.addEventListener('click', closeOrderModal);
+
+      dom.createOrderBtn.addEventListener('click', () => {
+        // Nếu khách đã gõ UID nhưng quên bấm nút kiểm tra -> tự kiểm tra luôn
+        if (!state.verifiedUidInfo) {
+          const ok = handleCheckUid();
+          if (!ok) return;
+        }
+
+        const pkg = TOPUP_PACKAGES.find((p) => p.id === state.selectedPkgId);
+        if (!pkg) return;
+
+        const info = state.verifiedUidInfo;
+        const bonusData = getPackageBonus(info, pkg.price);
+        const orderId = generateOrderCode();
+        const memo = `FF ${info.uid} ${orderId}`;
+
+        const order = {
+          orderId,
+          uid: info.uid,
+          pkgId: pkg.id,
+          price: pkg.price,
+          baseKc: pkg.kc,
+          bonusKc: bonusData.bonusKc,
+          isJackpot: bonusData.isJackpot,
+          totalKc: pkg.kc + bonusData.bonusKc,
+          memo,
+          status: 'Chờ xác nhận',
+          createdAt: new Date().toLocaleString('vi-VN')
+        };
+
+        const history = loadOrders();
+        history.unshift(order);
+        saveOrders(history);
+        renderOrderHistory();
+        openOrderModal(order);
+      });
+
+      dom.copyStkBtn.addEventListener('click', () => copyTextSafe(TOPUP_CONFIG.ACCOUNT_NO, 'Đã sao chép Số tài khoản!'));
+      dom.copyAmountBtn.addEventListener('click', () => {
+        if (!state.activeOrder) return;
+        copyTextSafe(String(state.activeOrder.price), 'Đã sao chép Số tiền thanh toán!');
+      });
+      dom.copyMemoBtn.addEventListener('click', () => {
+        if (!state.activeOrder) return;
+        copyTextSafe(state.activeOrder.memo, 'Đã sao chép Nội dung chuyển khoản!');
+      });
+
+      function buildZaloOrderMessage(order) {
+        return [
+          `💎 XÁC NHẬN ĐƠN NẠP KIM CƯƠNG FREE FIRE`,
+          `• Mã đơn: ${order.orderId}`,
+          `• UID nhận KC: ${order.uid}`,
+          `• Gói nạp gốc: ${formatNum(order.baseKc)} KC (${formatVnd(order.price)})`,
+          `• Thưởng may mắn: +${order.bonusKc} KC${order.isJackpot ? ' (Top 5%)' : ''}`,
+          `• Tổng KC nhận: ${formatNum(order.totalKc)} KC`,
+          `• Nội dung CK: ${order.memo}`,
+          `Em đã chuyển khoản thành công, nhờ shop kiểm tra và lên Kim Cương giúp em ạ!`
+        ].join('\n');
+      }
+
+      dom.confirmZaloBtn.addEventListener('click', async () => {
+        const order = state.activeOrder;
+        if (!order) return;
+
+        // 1. Copy sẵn mẫu tin nhắn đơn hàng để khách dán vào Zalo ngay lập tức
+        const msg = buildZaloOrderMessage(order);
+        await copyTextSafe(msg, 'Đã copy thông tin đơn! Đang mở Zalo để bạn dán và gửi shop...');
+
+        // 2. Cập nhật trạng thái đơn trong localStorage
+        const history = loadOrders();
+        const found = history.find((o) => o.orderId === order.orderId);
+        if (found) {
+          found.status = 'Đã gửi Zalo • Chờ xác nhận';
+          saveOrders(history);
+          renderOrderHistory();
+        }
+
+        // 3. Gửi POST JSON về Webhook nếu chủ shop có điền WEBHOOK_URL
+        if (TOPUP_CONFIG.WEBHOOK_URL && TOPUP_CONFIG.WEBHOOK_URL.trim()) {
+          try {
+            fetch(TOPUP_CONFIG.WEBHOOK_URL.trim(), {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(order)
+            }).catch(() => {});
+          } catch {
+            // Không chặn luồng mở Zalo nếu webhook lỗi mạng
+          }
+        }
+
+        // 4. Mở kênh Zalo chốt đơn
+        if (TOPUP_CONFIG.ZALO_URL && TOPUP_CONFIG.ZALO_URL.trim()) {
+          window.open(TOPUP_CONFIG.ZALO_URL.trim(), '_blank', 'noopener,noreferrer');
+        }
+      });
+
+      function renderOrderHistory() {
+        const list = loadOrders();
+        if (!list.length) {
+          dom.orderHistoryList.innerHTML =
+            '<p style="margin:0;font-size:0.84rem;color:var(--text-muted);">Chưa có đơn hàng nào được tạo trên thiết bị này.</p>';
+          return;
+        }
+
+        dom.orderHistoryList.innerHTML = list
+          .map((o, idx) => {
+            const isSent = o.status.includes('Zalo');
+            return `
+              <div class="history-item tabular">
+                <div class="history-info">
+                  <strong>${o.orderId} • UID ${o.uid}</strong>
+                  <div class="history-meta">
+                    <span class="kc-inline-total">${formatNum(o.baseKc)} + ${o.bonusKc} = ${formatNum(o.totalKc)} KC</span> • ${formatVnd(o.price)} • ${o.createdAt}
+                  </div>
+                </div>
+                <div class="history-right">
+                  <span class="order-status-badge ${isSent ? 'sent' : ''}">${o.status}</span>
+                  <button type="button" class="btn-secondary btn-sm" data-open-order="${idx}">Xem QR</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      dom.orderHistoryList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-order]');
+        if (!btn) return;
+        const list = loadOrders();
+        const order = list[Number(btn.dataset.openOrder)];
+        if (order) openOrderModal(order);
+      });
+
+      dom.clearHistoryBtn.addEventListener('click', () => {
+        localStorage.removeItem(ORDER_STORAGE_KEY);
+        renderOrderHistory();
+        showToast('Đã xóa lịch sử đơn cục bộ');
+      });
+
+      // Khởi chạy toàn bộ ứng dụng
+      initConfigUI();
+      renderPackages();
+      renderOrderHistory();
+    })();
+  </script>
+</body>
+</html>
